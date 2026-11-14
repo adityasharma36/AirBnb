@@ -1,3 +1,4 @@
+-- +goose Up
 CREATE TABLE IF NOT EXISTS roles (
     id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL UNIQUE,
@@ -11,9 +12,8 @@ CREATE TABLE IF NOT EXISTS roles (
 -- ('user', 'Regular user with limited access'),
 -- ('moderator', 'Moderator with elevated privileges');
 
--- +goose StatementEnd
+
 
 -- +goose Down
--- +goose StatementBegin
+
 DROP TABLE IF EXISTS roles;
--- +goose StatementEnd

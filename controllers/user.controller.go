@@ -32,12 +32,7 @@ func (u *UserController) CreateUser(
     user, ok := value.(*dto.CreateUserRequestDTO)
 
     if !ok || user == nil {
-        helper.WriteJsonErrResponse(
-            w,
-            http.StatusBadRequest,
-            "Invalid user request",
-            nil,
-        )
+        helper.WriteJsonErrResponse(w, http.StatusBadRequest,"Invalid user request",nil)
         return
     }
 
