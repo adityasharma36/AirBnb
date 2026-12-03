@@ -47,14 +47,21 @@ func (app *Application) Run() error {
 		fmt.Println("failed to connected db")
 		return err;
 	}
-	ur:= db.NewUserRepository(database)
-	us:= service.NewUserService(ur);
-	uc := controllers.NewUserController(us);
-	uRouter := router.NewUserRouter(uc);
-	
+		ur:= db.NewUserRepository(database)
+		rr := db.NewRoleRepository(database)
+
+		us:= service.NewUserService(ur);
+		rs := service.NewRoleService(rr)
+
+		uc := controllers.NewUserController(us);
+		rc := controllers.NewRoleController(rs)
+
+		uRouter := router.NewUserRouter(uc);
+		rRouter := router.NewRoleRouter(rc)
+		
 	server := &http.Server{
 		Addr: app.Config.Addr,
-		Handler: router.SetUpRouter(uRouter),
+		Handler: router.SetUpRouter(uRouter,rRouter),
 		ReadTimeout: 10 * time.Second,
 		WriteTimeout: 10* time.Second,
 	}

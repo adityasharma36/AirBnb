@@ -20,6 +20,7 @@ type UserService interface {
     GetUser(id int64) (*model.User, error)
     CreateUser(username, email, password string) (*model.User, error)
     LoginUser(payload *dto.LoginUserRequestDTO) (string, error)
+    
 }
 
 type UserServiceImpl struct {
