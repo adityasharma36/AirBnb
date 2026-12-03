@@ -105,6 +105,7 @@ func (rp *RolePermissionRepositoryImpl) RemovePermissionFromRole(roleId int64, p
 
 func (rp *RolePermissionRepositoryImpl) GetAllRolePermissions() ([]*model.RolePermission, error) {
 	query := "SELECT id, role_id, permission_id, created_at, updated_at FROM role_permissions"
+	
 	rows, err := rp.db.Query(query)
 	if err != nil {
 		return nil, err

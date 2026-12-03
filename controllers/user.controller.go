@@ -1,11 +1,11 @@
 package controllers
 
 import (
-	"database/sql"
+
 	"fmt"
 
 	"net/http"
-	"strconv"
+
 
 	"goMod/dto"
 	"goMod/service"
@@ -113,48 +113,28 @@ func (u *UserController) GetUser(
     r *http.Request,
 ) {
 
-    idValue := r.URL.Query().Get("id") 
+   fmt.Println("Fetching user by ID in UserController")
+	// extract userid from url parameters
+	userId := r.URL.Query().Get("id")
+	if userId == "" {
+		userId = r.Context().Value("userID").(string) // Fallback to context if not in URL
+	}
 
-    if idValue == ""{
-        idValue =  r.Context().Value("userId").(string)
-    }
-    fmt.Println(idValue)
-    id, err := strconv.ParseInt(idValue, 10, 64)
-    if err != nil || id <= 0 {
-        helper.WriteJsonErrResponse(
-            w,
-            http.StatusBadRequest,
-            "Invalid user ID",
-            err,
-        )
-        return
-    }
+	fmt.Println("User ID from context or query:", userId)
 
-    user, err := u.UserService.GetUser(id)
-    if err != nil {
-        if err == sql.ErrNoRows {
-            helper.WriteJsonErrResponse(
-                w,
-                http.StatusNotFound,
-                "User not found",
-                err,
-            )
-            return
-        }
-
-        helper.WriteJsonErrResponse(
-            w,
-            http.StatusInternalServerError,
-            "Failed to fetch user",
-            err,
-        )
-        return
-    }
-
-    helper.WriteJsonSucResp(
-        w,
-        http.StatusOK,
-        "User fetched successfully",
-        user,
-    )
+	if userId == "" {
+		helper.WriteJsonErrResponse(w, http.StatusBadRequest, "User ID is required", fmt.Errorf("missing user ID"))
+		return
+	}
+	user, err := u.UserService.GetUser(userId)
+	if err != nil {
+		helper.WriteJsonErrResponse(w, http.StatusInternalServerError, "Failed to fetch user", err)
+		return
+	}
+	if user == nil {
+		helper.WriteJsonErrResponse(w, http.StatusNotFound, "User not found", fmt.Errorf("user with ID  not found", userId))
+		return
+	}
+	helper.WriteJsonSucResp(w, http.StatusOK, "User fetched successfully", user)
+	fmt.Println("User fetched successfully:", user)
 }

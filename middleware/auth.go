@@ -24,7 +24,7 @@ func JWTMiddlewareAuth(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 
 		authHeader := r.Header.Get("Authorization")
-
+		fmt.Println("authHeader is : ",authHeader)
 		if authHeader == "" {
 			http.Error(w, "Authorization Header not present", http.StatusUnauthorized)
 			return
@@ -35,46 +35,37 @@ func JWTMiddlewareAuth(next http.Handler) http.Handler {
 			return
 		}
 
-		tokenString := strings.TrimPrefix(authHeader, "Bearer ")
+		token := strings.TrimPrefix(authHeader, "Bearer ")
 
-		if tokenString == "" {
+		if token == "" {
 			http.Error(w, "Token is Required", http.StatusUnauthorized)
 			return
 		}
 
 		claims := jwt.MapClaims{}
 
-		token, err := jwt.ParseWithClaims(
-			tokenString,
-			claims,
-			func(token *jwt.Token) (interface{}, error) {
+		_, err := jwt.ParseWithClaims(token, &claims, func(token *jwt.Token) (interface{}, error) {
+			return []byte(config.GetString("JWT_SECRET", "TOKEN")), nil
+		})
 
-				if _, ok := token.Method.(*jwt.SigningMethodHMAC); !ok {
-					return nil, fmt.Errorf("unexpected signing method")
-				}
-
-				return []byte(config.GetString("JWT_STRING", "token")), nil
-			},
-		)
-
-		if err != nil || token == nil || !token.Valid {
-			http.Error(w, "Token Not Correct", http.StatusUnauthorized)
+		if err != nil {
+			http.Error(w, "Invalid token: "+err.Error(), http.StatusUnauthorized)
 			return
 		}
 
-		userId, okId := claims["id"].(string)
+		userId, okId := claims["id"].(float64)
+
 		email, okEmail := claims["email"].(string)
 
-		if !okId || !okEmail || userId == "" || email == "" {
-			http.Error(w, "Invalid Token Error", http.StatusUnauthorized)
+		if !okId || !okEmail {
+			http.Error(w, "Invalid token claims", http.StatusUnauthorized)
 			return
 		}
 
-		fmt.Println("User id is:", userId, "Email is:", email)
+		fmt.Println("Authenticated user ID:", int64(userId), "Email:", email)
 
-		ctx := context.WithValue(r.Context(), UserIDKey, userId)
-		ctx = context.WithValue(ctx, EmailKey, email)
-
+		ctx := context.WithValue(r.Context(), "userID", strconv.FormatFloat(userId, 'f', 0, 64))
+		ctx = context.WithValue(ctx, "email", email)
 		next.ServeHTTP(w, r.WithContext(ctx))
 	})
 }

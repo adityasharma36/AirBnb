@@ -49,9 +49,11 @@ func (app *Application) Run() error {
 	}
 		ur:= db.NewUserRepository(database)
 		rr := db.NewRoleRepository(database)
+		rpr := db.NewRolePermissionRepository(database)
+		urr := db.NewUserRoleRepository(database)
 
 		us:= service.NewUserService(ur);
-		rs := service.NewRoleService(rr)
+		rs := service.NewRoleService(rr,rpr,urr)
 
 		uc := controllers.NewUserController(us);
 		rc := controllers.NewRoleController(rs)

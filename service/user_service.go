@@ -17,7 +17,7 @@ import (
 var ErrUserAlreadyExists = db.ErrUserAlreadyExists
 
 type UserService interface {
-    GetUser(id int64) (*model.User, error)
+    GetUser(id string) (*model.User, error)
     CreateUser(username, email, password string) (*model.User, error)
     LoginUser(payload *dto.LoginUserRequestDTO) (string, error)
     
@@ -36,7 +36,7 @@ func NewUserService(
 }
 
 func (u *UserServiceImpl) GetUser(
-    id int64,
+    id string,
 ) (*model.User, error) {
 
     user, err := u.userRepository.GetUserById(id)

@@ -1,6 +1,7 @@
 package service
 
 import (
+	
 	repositories "goMod/db/repositories"
 	"goMod/model"
 )
@@ -14,16 +15,22 @@ type RoleService interface {
 	UpdateRole(id int64, name string, description string) (*model.Role, error)
 	GetRolePermissions(roleId int64) ([]*model.RolePermission, error)
 	AddPermissionToRole(roleId int64, permissionId int64) (*model.RolePermission, error)
+	RemovePermissionFromRole(roleId int64, permissionId int64) error
+	GetAllRolePermissions() ([]*model.RolePermission, error)
+	AssignRoleToUser(userId int64, roleId int64) error
 }
 
 type RoleServiceImpl struct {
-	roleRepository           repositories.RolesRepository
+	roleRepository          repositories.RolesRepository
 	rolePermissionRepository repositories.RolePermissionRepository
+		userRoleRepository       repositories.UserRoleRepository
 }
 
-func NewRoleService(roleRepo repositories.RolesRepository) RoleService {
+func NewRoleService(roleRepo repositories.RolesRepository,rolePermissionRep repositories.RolePermissionRepository, userRoleRepo repositories.UserRoleRepository) RoleService {
 	return &RoleServiceImpl{
 		roleRepository: roleRepo,
+		rolePermissionRepository: rolePermissionRep,
+		userRoleRepository: userRoleRepo,
 	}
 }
 
@@ -58,4 +65,16 @@ func (s *RoleServiceImpl) GetRolePermissions(roleId int64) ([]*model.RolePermiss
 
 func (s *RoleServiceImpl) AddPermissionToRole(roleId int64, permissionId int64) (*model.RolePermission, error) {
 	return s.rolePermissionRepository.AddPermissionToRole(roleId, permissionId)
+}
+func (s *RoleServiceImpl) RemovePermissionFromRole(roleId int64, permissionId int64) error {
+	return s.rolePermissionRepository.RemovePermissionFromRole(roleId, permissionId)
+}
+
+func (s *RoleServiceImpl) GetAllRolePermissions() ([]*model.RolePermission, error) {
+	
+	return s.rolePermissionRepository.GetAllRolePermissions()
+}
+
+func (s *RoleServiceImpl) AssignRoleToUser(userId int64, roleId int64) error {
+	return s.userRoleRepository.AssignRoleToUser(userId, roleId)
 }

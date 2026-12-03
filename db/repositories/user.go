@@ -14,7 +14,7 @@ import (
 var ErrUserAlreadyExists = errors.New("email or username already exists")
 
 type UserRepository interface {
-    GetUserById(id int64) (*model.User, error)
+    GetUserById(id string) (*model.User, error)
     Create(username, email, password string) (*model.User, error)
     GetAll() ([]*model.User, error)
     DeleteById(id int64) (bool, error)
@@ -64,16 +64,17 @@ func (u *UserRepositoryImpl) Create(
         return nil, fmt.Errorf("get created user ID: %w", err)
     }
 
-    user, err := u.GetUserById(id)
-    if err != nil {
-        return nil, fmt.Errorf("fetch created user: %w", err)
-    }
+    user := &model.User{
+		Id:       id,
+		Username: username,
+		Email:    email,
+	}
 
     return user, nil
 }
 
 func (u *UserRepositoryImpl) GetUserById(
-    id int64,
+    id string,
 ) (*model.User, error) {
 
     query := `
