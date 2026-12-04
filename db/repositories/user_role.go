@@ -2,7 +2,10 @@ package db
 
 import (
 	"database/sql"
+	"fmt"
 	"goMod/model"
+	
+	"strings"
 )
 
 type UserRoleRepository interface {
@@ -13,7 +16,9 @@ type UserRoleRepository interface {
 	HasPermission(userId int64, permissionName string) (bool, error)
 	HasRole(userId int64, roleName string) (bool, error)
 	HasAllRoles(userId int64, roleNames []string) (bool, error)
+	HasAnyRoles(userId int64, roleNames []string) (bool, error)
 }
+
 type UserRoleRepositoryImpl struct {
 	db *sql.DB
 }
@@ -23,30 +28,63 @@ func NewUserRoleRepository(_db *sql.DB) UserRoleRepository {
 		db: _db,
 	}
 }
+
 func (u *UserRoleRepositoryImpl) HasAllRoles(userId int64, roleNames []string) (bool, error) {
 
 	if len(roleNames) == 0 {
-		return true, nil // If no roles are specified, return true
+		return true, nil
 	}
 
+	placeholders := strings.TrimRight(strings.Repeat("?,", len(roleNames)), ",")
+
 	query := `
-		SELECT COUNT(*) = ?
+		SELECT COUNT(DISTINCT r.name) = ?
 		FROM user_roles ur
 		INNER JOIN roles r ON ur.role_id = r.id
-		WHERE ur.user_id = ? AND r.name IN (?)
-		GROUP BY ur.user_id`
+		WHERE ur.user_id = ? AND r.name IN (` + placeholders + `)
+	`
 
-	row := u.db.QueryRow(query, len(roleNames), userId, roleNames)
+	args := []interface{}{len(roleNames), userId}
+
+	for _, role := range roleNames {
+		args = append(args, role)
+	}
 
 	var hasAllRoles bool
-	if err := row.Scan(&hasAllRoles); err != nil {
-		if err == sql.ErrNoRows {
-			return false, nil // No roles found for the user
-		}
-		return false, err // Return any other error
+
+	err := u.db.QueryRow(query, args...).Scan(&hasAllRoles)
+	if err != nil {
+		return false, err
 	}
 
 	return hasAllRoles, nil
+}
+
+func (u *UserRoleRepositoryImpl) HasAnyRoles(userId int64, roleNames []string) (bool, error) {
+
+	if len(roleNames) == 0 {
+        return true, nil // If no roles are specified, return true
+    }
+	placeholders := strings.Repeat("?",len(roleNames));
+	placeholders = placeholders[:len(placeholders)-1];
+    query := fmt.Sprintf("SELECT COUNT(*) > 0 FROM user_roles ur INNER JOIN roles r ON ur.role_id = r.id WHERE ur.user_id = ? AND r.name IN (%s)",placeholders);
+	
+	args := make([]interface{},0,1+len(roleNames));
+	args = append(args,userId);
+	for _ , roleName := range roleNames {
+		args = append(args,roleName)
+	}
+    row := u.db.QueryRow(query,args)
+
+    var hasAnyRole bool 
+    if err := row.Scan(&hasAnyRole); err != nil {
+        if err == sql.ErrNoRows {
+            return false, nil // No roles found for the user
+        }
+        return false, err // Return any other error
+    }
+
+    return hasAnyRole, nil
 }
 
 func (u *UserRoleRepositoryImpl) GetUserRoles(userId int64) ([]*model.Role, error) {
@@ -59,7 +97,6 @@ func (u *UserRoleRepositoryImpl) GetUserRoles(userId int64) ([]*model.Role, erro
 	`
 
 	rows, err := u.db.Query(query, userId)
-
 	if err != nil {
 		return nil, err
 	}
@@ -90,7 +127,9 @@ func (u *UserRoleRepositoryImpl) GetUserRoles(userId int64) ([]*model.Role, erro
 
 	return roles, nil
 }
+
 func (u *UserRoleRepositoryImpl) AssignRoleToUser(userId int64, roleId int64) error {
+
 	query := "INSERT INTO user_roles (user_id, role_id) VALUES (?, ?)"
 
 	_, err := u.db.Exec(query, userId, roleId)
@@ -102,6 +141,7 @@ func (u *UserRoleRepositoryImpl) AssignRoleToUser(userId int64, roleId int64) er
 }
 
 func (u *UserRoleRepositoryImpl) RemoveRoleFromUser(userId int64, roleId int64) error {
+
 	query := "DELETE FROM user_roles WHERE user_id = ? AND role_id = ?"
 
 	_, err := u.db.Exec(query, userId, roleId)
@@ -111,7 +151,9 @@ func (u *UserRoleRepositoryImpl) RemoveRoleFromUser(userId int64, roleId int64) 
 
 	return nil
 }
+
 func (u *UserRoleRepositoryImpl) GetUserPermissions(userId int64) ([]*model.Permission, error) {
+
 	query := `
 		SELECT p.id, p.name, p.description, p.resource, p.action, p.created_at, p.updated_at
 		FROM user_roles ur
@@ -124,7 +166,7 @@ func (u *UserRoleRepositoryImpl) GetUserPermissions(userId int64) ([]*model.Perm
 	if err != nil {
 		return nil, err
 	}
-	
+
 	defer rows.Close()
 
 	var permissions []*model.Permission
@@ -153,7 +195,9 @@ func (u *UserRoleRepositoryImpl) GetUserPermissions(userId int64) ([]*model.Perm
 
 	return permissions, nil
 }
+
 func (u *UserRoleRepositoryImpl) HasPermission(userId int64, permissionName string) (bool, error) {
+
 	query := `
 		SELECT COUNT(*) > 0
 		FROM user_roles ur
@@ -163,6 +207,7 @@ func (u *UserRoleRepositoryImpl) HasPermission(userId int64, permissionName stri
 	`
 
 	var exists bool
+
 	err := u.db.QueryRow(query, userId, permissionName).Scan(&exists)
 	if err != nil {
 		return false, err
@@ -172,6 +217,7 @@ func (u *UserRoleRepositoryImpl) HasPermission(userId int64, permissionName stri
 }
 
 func (u *UserRoleRepositoryImpl) HasRole(userId int64, roleName string) (bool, error) {
+
 	query := `
 		SELECT COUNT(*) > 0
 		FROM user_roles ur
@@ -180,6 +226,7 @@ func (u *UserRoleRepositoryImpl) HasRole(userId int64, roleName string) (bool, e
 	`
 
 	var exists bool
+
 	err := u.db.QueryRow(query, userId, roleName).Scan(&exists)
 	if err != nil {
 		return false, err
