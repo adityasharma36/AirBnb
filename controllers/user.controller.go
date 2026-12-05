@@ -1,11 +1,10 @@
 package controllers
 
 import (
-
 	"fmt"
+	"time"
 
 	"net/http"
-
 
 	"goMod/dto"
 	"goMod/service"
@@ -97,7 +96,17 @@ func (u *UserController) LoginUser(
         )
         return
     }
-
+    // store token in cookie 
+    cookie := &http.Cookie{
+        Name: "auth_Token",
+        Value: token,
+        Path: "/",
+        Expires: time.Now().Add(24*time.Hour),
+        HttpOnly: true,
+        Secure: true,
+        SameSite: http.SameSiteStrictMode,
+    }
+    http.SetCookie(w,cookie);
     helper.WriteJsonSucResp(
         w,
         http.StatusOK,
