@@ -3,13 +3,17 @@ package app
 import (
 	"fmt"
 	"goMod/config"
+	dbConfig "goMod/config/db"
 	"goMod/controllers"
 	db "goMod/db/repositories"
+	"goMod/middleware"
+	ratelimit "goMod/ratelimiter"
 	"goMod/router"
 	"goMod/service"
+	appError "goMod/utils/errors"
 	"net/http"
+	"net/netip"
 	"time"
-	dbConfig "goMod/config/db"
 )
  
 
@@ -21,6 +25,7 @@ type Application struct{
 
 	Config Config
 	Store db.Storage
+	
 
 }
 
@@ -29,8 +34,10 @@ func NewApplication(c  Config) *Application{
 	return &Application{
 		Config: c,
 		Store: *db.NewStorage(),
+	
 	}
 }
+
 
 // config Constructor 
 func NewConfig() Config{
@@ -38,14 +45,19 @@ func NewConfig() Config{
 	return Config{
 		Addr: port,
 	}
+
 }
 
 func (app *Application) Run() error {
 
 	database,err := dbConfig.ConectToDb()
+
 	if err != nil{
-		fmt.Println("failed to connected db")
-		return err;
+	
+		return &appError.DatabaseError{
+			Message: "failed to established database connection",
+			Err: err,
+		};
 	}
 		ur:= db.NewUserRepository(database)
 		rr := db.NewRoleRepository(database)
@@ -61,15 +73,40 @@ func (app *Application) Run() error {
 		uRouter := router.NewUserRouter(uc);
 		rRouter := router.NewRoleRouter(rc)
 		
+	// Create the rate limiter.
+    limiter, err := ratelimit.NewTokenBucket(2, 5)
+    if err != nil {
+        return fmt.Errorf("failed to initialize rate limiter: %w", err)
+    }
+
+    // Ensure the rate limiter cleanup goroutine stops
+    // when the application shuts down.
+    defer limiter.Close()
+
+    // Configure trusted proxies.
+    rateLimitConfig := middleware.RateLimitConfig{
+        TrustedProxies: []netip.Prefix{},
+    }
+
+    // Setup the main router with the rate limiter.
+    chiRouter,  err := router.SetUpRouter(
+        uRouter,
+        rRouter,
+        limiter,
+        rateLimitConfig,
+    )
+    if err != nil {
+        return fmt.Errorf("failed to setup router: %w", err)
+    }
+
 	server := &http.Server{
 		Addr: app.Config.Addr,
-		Handler: router.SetUpRouter(uRouter,rRouter),
+		Handler: chiRouter,
 		ReadTimeout: 10 * time.Second,
 		WriteTimeout: 10* time.Second,
 	}
 
-	fmt.Println("Starting server on  : ", app.Config.Addr )
-
+	fmt.Println("successful setup")
 	return server.ListenAndServe();
 
 }

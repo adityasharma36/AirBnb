@@ -3,7 +3,9 @@ package config
 import (
 	"database/sql"
 	"fmt"
+
 	"goMod/config"
+	appError "goMod/utils/errors"
 
 	"github.com/go-sql-driver/mysql"
 )
@@ -27,8 +29,11 @@ func ConectToDb() (*sql.DB,error){
 	db, err :=sql.Open("mysql",cfg.FormatDSN())
 	
 	if err != nil{
-		fmt.Println("failed to connected Db",err)
-		return nil, err;
+		
+		return nil, &appError.DatabaseError{
+			Message: "Failed to Connected To DB",
+			Err: err,
+		};
 	}
 
 
@@ -36,11 +41,13 @@ func ConectToDb() (*sql.DB,error){
 	ping := db.Ping();
 
 	if ping != nil{
-		fmt.Println("ping error occured ");
-		return nil,err;
+		return nil,&appError.DatabaseError{
+			Message: "ping Error occured",
+			Err: err,
+		};
 	}
 
-	fmt.Println("successfully connected to db : ", cfg.DBName)
+	fmt.Println("db Connected")
 	return  db,nil;
 
 }

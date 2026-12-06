@@ -1,33 +1,45 @@
 package router
 
 import (
-	"goMod/controllers"
+	
+	"goMod/controllers"           // Imports HTTP controllers.
+	"goMod/middleware"            // Imports custom middleware.
+	ratelimit "goMod/ratelimiter" // Imports Token Bucket implementation.
+	"goMod/utils/helper"          // Imports service proxy helpers.
 
-	"goMod/middleware"
-
-	"goMod/utils/helper"
-
-	"github.com/go-chi/chi/v5"
+	"github.com/go-chi/chi/v5" // Imports Chi router.
 )
 
-
-type Router interface{
-	Register(r chi.Router);
+// Router defines the contract for registering routes.
+type Router interface {
+	Register(r chi.Router)
 }
-func SetUpRouter(UserRouter Router,RoleRouter Router) *chi.Mux {
 
-	chiRouter := chi.NewRouter();
 
-	chiRouter.Use(middleware.RateLimtingMiddleware)
+func SetUpRouter(
+    UserRouter Router,
+    RoleRouter Router,
+    limiter *ratelimit.TokenBucket,
+    rateLimitConfig middleware.RateLimitConfig,
+) (*chi.Mux, error) {
 
-	chiRouter.Handle("/api/v1/products",helper.ProxyToService("https://fakestoreapi.com","/api/v1"))
+    // Create one main Chi router.
+    chiRouter := chi.NewRouter()
 
-	chiRouter.Handle("/api/v1/products/*",helper.ProxyToService("https://fakestoreapi.com","/api/v1",))
+    // Apply rate limiting to all registered routes.
+    chiRouter.Use(
+        middleware.RateLimitMiddleware(limiter, rateLimitConfig),
+    )
 
-	chiRouter.Get("/ping",controllers.PingHandler)
+    // Register application routes.
+    chiRouter.Handle("/api/v1/products",helper.ProxyToService("http://localhost:8081",""))
 
-	UserRouter.Register(chiRouter);
-	RoleRouter.Register(chiRouter)
-	
-	return chiRouter
+    chiRouter.Handle("/api/v1/products/*",helper.ProxyToService("http://localhost:8081",""))
+
+    chiRouter.Get("/ping", controllers.PingHandler)
+
+    UserRouter.Register(chiRouter)
+    RoleRouter.Register(chiRouter)
+
+    return chiRouter, nil
 }

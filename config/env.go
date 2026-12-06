@@ -1,20 +1,24 @@
 package config
 
 import (
-	"fmt"
+
 	"os"
 	"strconv"
-
+	appError "goMod/utils/errors"
 	"github.com/joho/godotenv"
 )
 
-func Load(){
+func Load() error{
 	 
 	err := godotenv.Load();
 
 	if err != nil {
-		fmt.Println("failed to load dotenv file")
+		return &appError.InternalError{
+			Message: "failed to load Enviroment Varible",
+			Err: err,
+		}
 	}
+	return nil;
 }
 
 func GetString(key string , fallback string)  string{

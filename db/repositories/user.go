@@ -1,14 +1,14 @@
-
 package db
 
 import (
-    "database/sql"
-    "errors"
-    "fmt"
+	"database/sql"
+	"errors"
 
-    "goMod/model"
+	"fmt"
+	"goMod/model"
+	appError "goMod/utils/errors"
 
-    mysql "github.com/go-sql-driver/mysql"
+	mysql "github.com/go-sql-driver/mysql"
 )
 
 var ErrUserAlreadyExists = errors.New("email or username already exists")
@@ -188,12 +188,18 @@ func (u *UserRepositoryImpl) DeleteById(
 
     result, err := u.db.Exec(query, id)
     if err != nil {
-        return false, fmt.Errorf("delete user: %w", err)
+        return false, &appError.NotFoundError{
+            Resource: err.Error(),
+        }
     }
 
     rowsAffected, err := result.RowsAffected()
     if err != nil {
-        return false, fmt.Errorf("get affected rows: %w", err)
+        return false, &appError.QueryError{
+            Query: query,
+            Message: "failed to run Query",
+            Err: err,
+        }
     }
 
     return rowsAffected > 0, nil
