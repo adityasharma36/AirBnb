@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	"goMod/config"
+
 	appError "goMod/utils/errors"
 
 	"github.com/go-sql-driver/mysql"
@@ -46,7 +47,7 @@ func ConectToDb() (*sql.DB,error){
 			Err: err,
 		};
 	}
-
+	
 	fmt.Println("db Connected")
 	return  db,nil;
 

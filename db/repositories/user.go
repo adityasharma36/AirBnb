@@ -135,7 +135,7 @@ func (u *UserRepositoryImpl) GetUserByEmail(
 
         return nil, fmt.Errorf("fetch user by email: %w", err)
     }
-
+    
     return user, nil
 }
 
