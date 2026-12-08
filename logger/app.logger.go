@@ -1,36 +1,67 @@
+
 package logger
 
 import (
-	"encoding/json"
-	
+    "os"
+    "strings"
 
-	"go.uber.org/zap"
+    "go.uber.org/zap"
+    "go.uber.org/zap/zapcore"
 )
 
+func CreateLogger() *zap.Logger {
+    encoderCfg := zap.NewProductionEncoderConfig()
 
-func NewLogger() *zap.Logger{
-	
-rawJSON := []byte(`{
-	"level":"debug",
-	"encoding": "json",
-	"outputPaths":["stdout","/tmp/logs"],
-	"errorOutputPahts" :["stderr"],
-	"initialFields": {"foo": "bar"},
-	  "encoderConfig": {
-	    "messageKey": "message",
-	    "levelKey": "level",
-	    "levelEncoder": "lowercase"
-	  }
-}`)
+    encoderCfg.TimeKey = "timestamp"
+    encoderCfg.EncodeTime = zapcore.ISO8601TimeEncoder
 
-var cfg zap.Config
+    config := zap.Config{
+        Level:             zap.NewAtomicLevelAt(getLogLevelFromEnv()),
+        Development:       false,
+        DisableCaller:     false,
+        DisableStacktrace: false,
+        Sampling:          nil,
+        Encoding:          "json",
+        EncoderConfig:     encoderCfg,
 
-if err := json.Unmarshal(rawJSON,&cfg); err != nil{
-	 panic(err)
+        OutputPaths: []string{
+            "stdout",
+        },
+
+        ErrorOutputPaths: []string{
+            "stderr",
+        },
+
+        InitialFields: map[string]any{
+            "pid": os.Getpid(),
+            "env": os.Getenv("APP_ENV"),
+        },
+    }
+
+    return zap.Must(config.Build())
 }
 
-	logger := zap.Must(cfg.Build());
-	
+func getLogLevelFromEnv() zapcore.Level {
+    levelStr := strings.ToLower(
+        strings.TrimSpace(os.Getenv("LOG_LEVEL")),
+    )
 
-	return logger;
+    switch levelStr {
+    case "debug":
+        return zap.DebugLevel
+    case "info":
+        return zap.InfoLevel
+    case "warn":
+        return zap.WarnLevel
+    case "error":
+        return zap.ErrorLevel
+    case "dpanic":
+        return zap.DPanicLevel
+    case "panic":
+        return zap.PanicLevel
+    case "fatal":
+        return zap.FatalLevel
+    default:
+        return zap.InfoLevel
+    }
 }

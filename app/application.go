@@ -7,6 +7,7 @@ import (
 	"goMod/controllers"
 	db "goMod/db/repositories"
 	"goMod/middleware"
+	"goMod/queue"
 	ratelimit "goMod/ratelimiter"
 	"goMod/router"
 	"goMod/service"
@@ -14,6 +15,8 @@ import (
 	"net/http"
 	"net/netip"
 	"time"
+
+	"github.com/redis/go-redis/v9"
 )
  
 
@@ -25,7 +28,7 @@ type Application struct{
 
 	Config Config
 	Store db.Storage
-	
+	Redis redis.Client
 
 }
 
@@ -34,6 +37,7 @@ func NewApplication(c  Config) *Application{
 	return &Application{
 		Config: c,
 		Store: *db.NewStorage(),
+		Redis: *&redis.Client{},
 	
 	}
 }
@@ -52,6 +56,14 @@ func (app *Application) Run() error {
 
 	database,err := dbConfig.ConectToDb()
 
+	 config.ConnectToRedis()
+
+	fmt.Println("redis is Connected")
+	if err := queue.InitMailerQueue(); err != nil{
+		fmt.Println("queue not  setup")
+		return nil;
+	}
+	fmt.Println("queue is  setup")
 	if err != nil{
 	
 		return &appError.DatabaseError{
@@ -107,6 +119,7 @@ func (app *Application) Run() error {
 	}
 
 	fmt.Println("successful setup")
+
 	return server.ListenAndServe();
 
 }

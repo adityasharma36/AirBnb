@@ -4,19 +4,33 @@ import (
 	"fmt"
 	"goMod/app"
 	"goMod/config"
-	"goMod/logger"
+
+	
 )
 
 func main(){
-	logger := logger.NewLogger()
 
-	defer logger.Sync()
+	
+
+
+	// log := logger.CreateLogger()
+
+	// defer log.Sync()
+
+	// zap.ReplaceGlobals(log);
+	
+
 	config.Load()
 	fmt.Println("env load successful")
+
 	cfg := app.NewConfig()
 	app := app.NewApplication(cfg);
-	logger.Info("logger config successful")
+	if err := app.Run(); err != nil {
+        fmt.Println("application stopped", err)
+    }
 	app.Run()
 	fmt.Println("Completed here")
+
+
 
 }

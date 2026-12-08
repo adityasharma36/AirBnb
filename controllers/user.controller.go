@@ -6,6 +6,7 @@ import (
 
 	"net/http"
 
+
 	"goMod/dto"
 	"goMod/service"
 	"goMod/utils/helper"
@@ -75,7 +76,6 @@ func (u *UserController) LoginUser(
 ) {
     value := r.Context().Value(dto.PayloadKey)
     payload, ok := value.(*dto.LoginUserRequestDTO)
-
     if !ok || payload == nil {
         helper.WriteJsonErrResponse(
             w,
