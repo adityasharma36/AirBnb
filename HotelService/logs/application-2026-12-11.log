@@ -1,0 +1,276 @@
+2026-12-10T19:40:08.958Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T19:42:04.371Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T19:42:06.325Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T19:42:20.640Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T19:42:22.913Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T19:43:07.828Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T19:43:09.902Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T19:43:11.727Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T19:43:15.580Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T19:44:12.165Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T19:44:15.484Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T19:44:20.996Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T19:44:34.131Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T19:49:09.499Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T19:49:30.213Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T19:49:36.098Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T19:50:16.032Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T19:50:20.961Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T20:07:06.680Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T20:08:00.011Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T20:09:11.727Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T20:11:10.161Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T20:11:23.948Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T20:26:07.761Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T20:26:07.765Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T20:29:12.051Z Not-Found [undefined] info: Room availability extension scheduler started - running every */1 * * * *
+2026-12-10T20:29:12.051Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T20:29:12.051Z Not-Found [undefined] info: Room availability extension scheduler started - running every */1 * * * *
+2026-12-10T20:29:12.051Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T20:29:14.981Z Not-Found [undefined] info: Room availability extension scheduler started - running every */1 * * * *
+2026-12-10T20:29:14.981Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T20:29:14.993Z Not-Found [undefined] info: Room availability extension scheduler started - running every */1 * * * *
+2026-12-10T20:29:14.994Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T20:29:18.367Z Not-Found [undefined] info: Room availability extension scheduler started - running every */1 * * * *
+2026-12-10T20:29:18.368Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T20:29:18.368Z Not-Found [undefined] info: Room availability extension scheduler started - running every */1 * * * *
+2026-12-10T20:29:18.369Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T20:29:29.303Z Not-Found [undefined] info: Room availability extension scheduler started - running every */1 * * * *
+2026-12-10T20:29:29.304Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T20:29:29.304Z Not-Found [undefined] info: Room availability extension scheduler started - running every */1 * * * *
+2026-12-10T20:29:29.304Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T20:29:37.388Z Not-Found [undefined] info: Room availability extension scheduler started - running every */1 * * * *
+2026-12-10T20:29:37.388Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T20:29:37.390Z Not-Found [undefined] info: Room availability extension scheduler started - running every */1 * * * *
+2026-12-10T20:29:37.391Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T20:30:00.006Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T20:30:00.006Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T20:30:00.038Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T20:30:00.038Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T20:30:00.044Z Not-Found [undefined] info: Added room generation job for category 2 on 2026-12-25T00:00:00.000Z
+2026-12-10T20:30:00.044Z Not-Found [undefined] info: Added room generation job for category 2 on 2026-12-25T00:00:00.000Z
+2026-12-10T20:30:00.044Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T20:30:00.045Z Not-Found [undefined] info: Processing email job: 3
+2026-12-10T20:30:00.044Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T20:30:00.045Z Not-Found [undefined] info: Processing email job: 4
+2026-12-10T20:30:00.053Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2026-12-25T00:00:00.000Z","endDate":"2026-12-26T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T20:30:00.054Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2026-12-25T00:00:00.000Z","endDate":"2026-12-26T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T20:30:00.054Z Not-Found [undefined] info: Email job 4 completed successfully
+2026-12-10T20:30:00.055Z Not-Found [undefined] info: Email job 3 completed successfully
+2026-12-10T20:31:00.003Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T20:31:00.003Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T20:31:00.013Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T20:31:00.013Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T20:31:00.021Z Not-Found [undefined] info: Added room generation job for category 2 on 2026-12-27T00:00:00.000Z
+2026-12-10T20:31:00.022Z Not-Found [undefined] info: Added room generation job for category 2 on 2026-12-27T00:00:00.000Z
+2026-12-10T20:31:00.022Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T20:31:00.022Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T20:31:00.023Z Not-Found [undefined] info: Processing email job: 5
+2026-12-10T20:31:00.023Z Not-Found [undefined] info: Processing email job: 6
+2026-12-10T20:31:00.032Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2026-12-27T00:00:00.000Z","endDate":"2026-12-28T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T20:31:00.032Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2026-12-27T00:00:00.000Z","endDate":"2026-12-28T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T20:31:00.032Z Not-Found [undefined] info: Email job 5 completed successfully
+2026-12-10T20:31:00.033Z Not-Found [undefined] info: Email job 6 completed successfully
+2026-12-10T20:32:00.003Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T20:32:00.009Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T20:32:00.013Z Not-Found [undefined] info: Added room generation job for category 2 on 2026-12-29T00:00:00.000Z
+2026-12-10T20:32:00.013Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T20:32:00.014Z Not-Found [undefined] info: Processing email job: 7
+2026-12-10T20:32:00.022Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2026-12-29T00:00:00.000Z","endDate":"2026-12-30T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T20:32:00.023Z Not-Found [undefined] info: Email job 7 completed successfully
+2026-12-10T20:33:00.002Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T20:33:00.008Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T20:33:00.012Z Not-Found [undefined] info: Added room generation job for category 2 on 2026-12-31T00:00:00.000Z
+2026-12-10T20:33:00.013Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T20:33:00.013Z Not-Found [undefined] info: Processing email job: 8
+2026-12-10T20:33:00.021Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2026-12-31T00:00:00.000Z","endDate":"2027-01-01T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T20:33:00.023Z Not-Found [undefined] info: Email job 8 completed successfully
+2026-12-10T20:34:00.003Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T20:34:00.010Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T20:34:00.014Z Not-Found [undefined] info: Added room generation job for category 2 on 2027-01-02T00:00:00.000Z
+2026-12-10T20:34:00.014Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T20:34:00.015Z Not-Found [undefined] info: Processing email job: 9
+2026-12-10T20:34:00.024Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2027-01-02T00:00:00.000Z","endDate":"2027-01-03T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T20:34:00.025Z Not-Found [undefined] info: Email job 9 completed successfully
+2026-12-10T20:35:00.003Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T20:35:00.011Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T20:35:00.015Z Not-Found [undefined] info: Added room generation job for category 2 on 2027-01-04T00:00:00.000Z
+2026-12-10T20:35:00.015Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T20:35:00.016Z Not-Found [undefined] info: Processing email job: 10
+2026-12-10T20:35:00.025Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2027-01-04T00:00:00.000Z","endDate":"2027-01-05T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T20:35:00.026Z Not-Found [undefined] info: Email job 10 completed successfully
+2026-12-10T20:36:00.003Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T20:36:00.009Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T20:36:00.015Z Not-Found [undefined] info: Added room generation job for category 2 on 2027-01-06T00:00:00.000Z
+2026-12-10T20:36:00.015Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T20:36:00.015Z Not-Found [undefined] info: Processing email job: 11
+2026-12-10T20:36:00.024Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2027-01-06T00:00:00.000Z","endDate":"2027-01-07T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T20:36:00.025Z Not-Found [undefined] info: Email job 11 completed successfully
+2026-12-10T20:37:00.003Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T20:37:00.008Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T20:37:00.012Z Not-Found [undefined] info: Added room generation job for category 2 on 2027-01-08T00:00:00.000Z
+2026-12-10T20:37:00.012Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T20:37:00.013Z Not-Found [undefined] info: Processing email job: 12
+2026-12-10T20:37:00.021Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2027-01-08T00:00:00.000Z","endDate":"2027-01-09T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T20:37:00.022Z Not-Found [undefined] info: Email job 12 completed successfully
+2026-12-10T20:38:00.002Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T20:38:00.008Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T20:38:00.012Z Not-Found [undefined] info: Added room generation job for category 2 on 2027-01-10T00:00:00.000Z
+2026-12-10T20:38:00.012Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T20:38:00.013Z Not-Found [undefined] info: Processing email job: 13
+2026-12-10T20:38:00.020Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2027-01-10T00:00:00.000Z","endDate":"2027-01-11T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T20:38:00.021Z Not-Found [undefined] info: Email job 13 completed successfully
+2026-12-10T20:39:00.004Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T20:39:00.011Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T20:39:00.016Z Not-Found [undefined] info: Added room generation job for category 2 on 2027-01-12T00:00:00.000Z
+2026-12-10T20:39:00.016Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T20:39:00.016Z Not-Found [undefined] info: Processing email job: 14
+2026-12-10T20:39:00.025Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2027-01-12T00:00:00.000Z","endDate":"2027-01-13T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T20:39:00.026Z Not-Found [undefined] info: Email job 14 completed successfully
+2026-12-10T20:40:00.002Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T20:40:00.007Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T20:40:00.011Z Not-Found [undefined] info: Added room generation job for category 2 on 2027-01-14T00:00:00.000Z
+2026-12-10T20:40:00.012Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T20:40:00.012Z Not-Found [undefined] info: Processing email job: 15
+2026-12-10T20:40:00.020Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2027-01-14T00:00:00.000Z","endDate":"2027-01-15T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T20:40:00.021Z Not-Found [undefined] info: Email job 15 completed successfully
+2026-12-10T20:41:00.004Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T20:41:00.009Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T20:41:00.012Z Not-Found [undefined] info: Added room generation job for category 2 on 2027-01-16T00:00:00.000Z
+2026-12-10T20:41:00.012Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T20:41:00.013Z Not-Found [undefined] info: Processing email job: 16
+2026-12-10T20:41:00.020Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2027-01-16T00:00:00.000Z","endDate":"2027-01-17T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T20:41:00.021Z Not-Found [undefined] info: Email job 16 completed successfully
+2026-12-10T20:42:00.002Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T20:42:00.008Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T20:42:00.011Z Not-Found [undefined] info: Added room generation job for category 2 on 2027-01-18T00:00:00.000Z
+2026-12-10T20:42:00.011Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T20:42:00.012Z Not-Found [undefined] info: Processing email job: 17
+2026-12-10T20:42:00.018Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2027-01-18T00:00:00.000Z","endDate":"2027-01-19T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T20:42:00.019Z Not-Found [undefined] info: Email job 17 completed successfully
+2026-12-10T20:43:00.003Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T20:43:00.008Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T20:43:00.012Z Not-Found [undefined] info: Added room generation job for category 2 on 2027-01-20T00:00:00.000Z
+2026-12-10T20:43:00.013Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T20:43:00.013Z Not-Found [undefined] info: Processing email job: 18
+2026-12-10T20:43:00.022Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2027-01-20T00:00:00.000Z","endDate":"2027-01-21T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T20:43:00.023Z Not-Found [undefined] info: Email job 18 completed successfully
+2026-12-10T20:44:00.003Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T20:44:00.007Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T20:44:00.011Z Not-Found [undefined] info: Added room generation job for category 2 on 2027-01-22T00:00:00.000Z
+2026-12-10T20:44:00.011Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T20:44:00.011Z Not-Found [undefined] info: Processing email job: 19
+2026-12-10T20:44:00.018Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2027-01-22T00:00:00.000Z","endDate":"2027-01-23T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T20:44:00.019Z Not-Found [undefined] info: Email job 19 completed successfully
+2026-12-10T20:45:00.003Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T20:45:00.011Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T20:45:00.016Z Not-Found [undefined] info: Added room generation job for category 2 on 2027-01-24T00:00:00.000Z
+2026-12-10T20:45:00.016Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T20:45:00.016Z Not-Found [undefined] info: Processing email job: 20
+2026-12-10T20:45:00.024Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2027-01-24T00:00:00.000Z","endDate":"2027-01-25T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T20:45:00.025Z Not-Found [undefined] info: Email job 20 completed successfully
+2026-12-10T20:46:00.003Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T20:46:00.010Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T20:46:00.014Z Not-Found [undefined] info: Added room generation job for category 2 on 2027-01-26T00:00:00.000Z
+2026-12-10T20:46:00.015Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T20:46:00.015Z Not-Found [undefined] info: Processing email job: 21
+2026-12-10T20:46:00.025Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2027-01-26T00:00:00.000Z","endDate":"2027-01-27T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T20:46:00.026Z Not-Found [undefined] info: Email job 21 completed successfully
+2026-12-10T20:47:00.003Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T20:47:00.010Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T20:47:00.014Z Not-Found [undefined] info: Added room generation job for category 2 on 2027-01-28T00:00:00.000Z
+2026-12-10T20:47:00.014Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T20:47:00.015Z Not-Found [undefined] info: Processing email job: 22
+2026-12-10T20:47:00.021Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2027-01-28T00:00:00.000Z","endDate":"2027-01-29T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T20:47:00.022Z Not-Found [undefined] info: Email job 22 completed successfully
+2026-12-10T20:48:00.002Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T20:48:00.006Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T20:48:00.011Z Not-Found [undefined] info: Added room generation job for category 2 on 2027-01-30T00:00:00.000Z
+2026-12-10T20:48:00.011Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T20:48:00.011Z Not-Found [undefined] info: Processing email job: 23
+2026-12-10T20:48:00.017Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2027-01-30T00:00:00.000Z","endDate":"2027-01-31T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T20:48:00.017Z Not-Found [undefined] info: Email job 23 completed successfully
+2026-12-10T20:49:00.003Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T20:49:00.010Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T20:49:00.014Z Not-Found [undefined] info: Added room generation job for category 2 on 2027-02-01T00:00:00.000Z
+2026-12-10T20:49:00.014Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T20:49:00.014Z Not-Found [undefined] info: Processing email job: 24
+2026-12-10T20:49:00.019Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2027-02-01T00:00:00.000Z","endDate":"2027-02-02T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T20:49:00.020Z Not-Found [undefined] info: Email job 24 completed successfully
+2026-12-10T20:50:00.003Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T20:50:00.007Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T20:50:00.011Z Not-Found [undefined] info: Added room generation job for category 2 on 2027-02-03T00:00:00.000Z
+2026-12-10T20:50:00.012Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T20:50:00.012Z Not-Found [undefined] info: Processing email job: 25
+2026-12-10T20:50:00.019Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2027-02-03T00:00:00.000Z","endDate":"2027-02-04T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T20:50:00.020Z Not-Found [undefined] info: Email job 25 completed successfully
+2026-12-10T20:51:00.004Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T20:51:00.018Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T20:51:00.023Z Not-Found [undefined] info: Added room generation job for category 2 on 2027-02-05T00:00:00.000Z
+2026-12-10T20:51:00.023Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T20:51:00.024Z Not-Found [undefined] info: Processing email job: 26
+2026-12-10T20:51:00.032Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2027-02-05T00:00:00.000Z","endDate":"2027-02-06T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T20:51:00.033Z Not-Found [undefined] info: Email job 26 completed successfully
+2026-12-10T20:52:00.001Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T20:52:00.005Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T20:52:00.008Z Not-Found [undefined] info: Added room generation job for category 2 on 2027-02-07T00:00:00.000Z
+2026-12-10T20:52:00.008Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T20:52:00.008Z Not-Found [undefined] info: Processing email job: 27
+2026-12-10T20:52:00.015Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2027-02-07T00:00:00.000Z","endDate":"2027-02-08T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T20:52:00.016Z Not-Found [undefined] info: Email job 27 completed successfully
+2026-12-10T20:53:00.001Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T20:53:00.007Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T20:53:00.010Z Not-Found [undefined] info: Added room generation job for category 2 on 2027-02-09T00:00:00.000Z
+2026-12-10T20:53:00.010Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T20:53:00.011Z Not-Found [undefined] info: Processing email job: 28
+2026-12-10T20:53:00.018Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2027-02-09T00:00:00.000Z","endDate":"2027-02-10T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T20:53:00.018Z Not-Found [undefined] info: Email job 28 completed successfully
+2026-12-10T20:54:00.003Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T20:54:00.010Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T20:54:00.015Z Not-Found [undefined] info: Added room generation job for category 2 on 2027-02-11T00:00:00.000Z
+2026-12-10T20:54:00.015Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T20:54:00.016Z Not-Found [undefined] info: Processing email job: 29
+2026-12-10T20:54:00.022Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2027-02-11T00:00:00.000Z","endDate":"2027-02-12T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T20:54:00.022Z Not-Found [undefined] info: Email job 29 completed successfully
+2026-12-10T20:55:00.002Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T20:55:00.008Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T20:55:00.026Z Not-Found [undefined] info: Added room generation job for category 2 on 2027-02-13T00:00:00.000Z
+2026-12-10T20:55:00.026Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T20:55:00.027Z Not-Found [undefined] info: Processing email job: 30
+2026-12-10T20:55:00.035Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2027-02-13T00:00:00.000Z","endDate":"2027-02-14T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T20:55:00.035Z Not-Found [undefined] info: Email job 30 completed successfully
+2026-12-10T20:56:00.002Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T20:56:00.010Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T20:56:00.014Z Not-Found [undefined] info: Added room generation job for category 2 on 2027-02-15T00:00:00.000Z
+2026-12-10T20:56:00.014Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T20:56:00.014Z Not-Found [undefined] info: Processing email job: 31
+2026-12-10T20:56:00.021Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2027-02-15T00:00:00.000Z","endDate":"2027-02-16T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T20:56:00.022Z Not-Found [undefined] info: Email job 31 completed successfully
+2026-12-10T20:57:00.001Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T20:57:00.006Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T20:57:00.009Z Not-Found [undefined] info: Added room generation job for category 2 on 2027-02-17T00:00:00.000Z
+2026-12-10T20:57:00.010Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T20:57:00.010Z Not-Found [undefined] info: Processing email job: 32
+2026-12-10T20:57:00.015Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2027-02-17T00:00:00.000Z","endDate":"2027-02-18T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T20:57:00.016Z Not-Found [undefined] info: Email job 32 completed successfully
+2026-12-10T20:58:00.001Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T20:58:00.007Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T20:58:00.012Z Not-Found [undefined] info: Added room generation job for category 2 on 2027-02-19T00:00:00.000Z
+2026-12-10T20:58:00.012Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T20:58:00.013Z Not-Found [undefined] info: Processing email job: 33
+2026-12-10T20:58:00.021Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2027-02-19T00:00:00.000Z","endDate":"2027-02-20T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T20:58:00.021Z Not-Found [undefined] info: Email job 33 completed successfully
+2026-12-10T20:59:00.002Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T20:59:00.007Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T20:59:00.011Z Not-Found [undefined] info: Added room generation job for category 2 on 2027-02-21T00:00:00.000Z
+2026-12-10T20:59:00.011Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T20:59:00.011Z Not-Found [undefined] info: Processing email job: 34
+2026-12-10T20:59:00.017Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2027-02-21T00:00:00.000Z","endDate":"2027-02-22T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T20:59:00.018Z Not-Found [undefined] info: Email job 34 completed successfully
+2026-12-10T21:00:00.002Z Not-Found [undefined] info: Starting room availability extension check
+2026-12-10T21:00:00.009Z Not-Found [undefined] info: Found 1 room categories to extend
+2026-12-10T21:00:00.014Z Not-Found [undefined] info: Added room generation job for category 2 on 2027-02-23T00:00:00.000Z
+2026-12-10T21:00:00.014Z Not-Found [undefined] info: Room availability extension check completed
+2026-12-10T21:00:00.015Z Not-Found [undefined] info: Processing email job: 35
+2026-12-10T21:00:00.026Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2027-02-23T00:00:00.000Z","endDate":"2027-02-24T00:00:00.000Z","priceOverride":2500,"batchSize":1}
+2026-12-10T21:00:00.027Z Not-Found [undefined] info: Email job 35 completed successfully

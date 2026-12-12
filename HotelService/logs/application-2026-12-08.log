@@ -1,0 +1,60 @@
+2026-12-07T19:01:17.503Z Not-Found [undefined] info: hello World this is me 
+2026-12-07T19:02:13.547Z ab365ffe-8bf8-4e9b-9cf9-d0d681900359 [undefined] info: Incoming request: POST /api/v1/rooms
+2026-12-07T19:02:13.548Z ab365ffe-8bf8-4e9b-9cf9-d0d681900359 [undefined] info: Validating request body
+2026-12-07T19:02:13.549Z ab365ffe-8bf8-4e9b-9cf9-d0d681900359 [undefined] error: Request body is invalid
+2026-12-07T19:02:13.552Z ab365ffe-8bf8-4e9b-9cf9-d0d681900359 [undefined] info: Request completed: POST /api/v1/rooms 400
+2026-12-07T19:04:57.881Z 81c738d4-1356-413d-ac25-dc5170dc2d36 [undefined] info: Incoming request: POST /api/v1/rooms
+2026-12-07T19:04:57.882Z 81c738d4-1356-413d-ac25-dc5170dc2d36 [undefined] info: Validating request body
+2026-12-07T19:04:57.883Z 81c738d4-1356-413d-ac25-dc5170dc2d36 [undefined] error: Request body is invalid
+2026-12-07T19:04:57.883Z 81c738d4-1356-413d-ac25-dc5170dc2d36 [undefined] info: Request completed: POST /api/v1/rooms 400
+2026-12-07T19:05:07.461Z 6c40a1d6-3ff6-4abb-a8a7-6ee15e2267c4 [undefined] info: Incoming request: POST /api/v1/rooms
+2026-12-07T19:05:07.461Z 6c40a1d6-3ff6-4abb-a8a7-6ee15e2267c4 [undefined] info: Validating request body
+2026-12-07T19:05:07.461Z 6c40a1d6-3ff6-4abb-a8a7-6ee15e2267c4 [undefined] error: Request body is invalid
+2026-12-07T19:05:07.462Z 6c40a1d6-3ff6-4abb-a8a7-6ee15e2267c4 [undefined] info: Request completed: POST /api/v1/rooms 400
+2026-12-07T19:05:31.603Z 3436a9d7-d5e4-456a-b1e8-374d13814948 [undefined] info: Incoming request: POST /api/v1/rooms
+2026-12-07T19:05:31.603Z 3436a9d7-d5e4-456a-b1e8-374d13814948 [undefined] info: Validating request body
+2026-12-07T19:05:31.605Z 3436a9d7-d5e4-456a-b1e8-374d13814948 [undefined] error: Request body is invalid
+2026-12-07T19:05:31.607Z 3436a9d7-d5e4-456a-b1e8-374d13814948 [undefined] info: Request completed: POST /api/v1/rooms 400
+2026-12-07T19:15:29.547Z Not-Found [undefined] info: hello World this is me 
+2026-12-07T19:15:48.216Z 2a0d1c80-7c54-46ee-b749-c9491e3cdb99 [undefined] info: Incoming request: POST /api/v1/rooms
+2026-12-07T19:15:48.217Z 2a0d1c80-7c54-46ee-b749-c9491e3cdb99 [undefined] info: Validating request body
+2026-12-07T19:15:48.219Z 2a0d1c80-7c54-46ee-b749-c9491e3cdb99 [undefined] error: Request body is invalid
+2026-12-07T19:15:48.222Z 2a0d1c80-7c54-46ee-b749-c9491e3cdb99 [undefined] info: Request completed: POST /api/v1/rooms 400
+2026-12-07T19:17:36.192Z Not-Found [undefined] info: hello World this is me 
+2026-12-07T19:17:45.150Z Not-Found [undefined] info: hello World this is me 
+2026-12-07T19:18:01.209Z Not-Found [undefined] info: hello World this is me 
+2026-12-07T19:18:02.775Z 9af09898-56ed-4e48-a85b-52d485f38347 [undefined] info: Incoming request: POST /api/v1/rooms
+2026-12-07T19:18:02.776Z 9af09898-56ed-4e48-a85b-52d485f38347 [undefined] info: Validating request body
+2026-12-07T19:18:02.779Z 9af09898-56ed-4e48-a85b-52d485f38347 [undefined] error: Request body is invalid
+2026-12-07T19:18:02.781Z 9af09898-56ed-4e48-a85b-52d485f38347 [undefined] info: Request completed: POST /api/v1/rooms 400
+2026-12-07T19:18:15.371Z Not-Found [undefined] info: hello World this is me 
+2026-12-07T19:18:18.291Z Not-Found [undefined] info: hello World this is me 
+2026-12-07T19:18:18.880Z 6f44e0df-a14a-46bd-b178-7e99452298b7 [undefined] info: Incoming request: POST /api/v1/rooms
+2026-12-07T19:18:18.881Z 6f44e0df-a14a-46bd-b178-7e99452298b7 [undefined] info: Validating request body
+2026-12-07T19:18:18.883Z 6f44e0df-a14a-46bd-b178-7e99452298b7 [undefined] error: Request body is invalid
+2026-12-07T19:18:18.886Z 6f44e0df-a14a-46bd-b178-7e99452298b7 [undefined] info: Request completed: POST /api/v1/rooms 400
+2026-12-07T19:18:52.087Z 0a1bb9e3-42c8-41e2-be11-13dd2b094fc5 [undefined] info: Incoming request: POST /api/v1/rooms
+2026-12-07T19:18:52.087Z 0a1bb9e3-42c8-41e2-be11-13dd2b094fc5 [undefined] info: Validating request body
+2026-12-07T19:18:52.088Z 0a1bb9e3-42c8-41e2-be11-13dd2b094fc5 [undefined] error: Request body is invalid
+2026-12-07T19:18:52.089Z 0a1bb9e3-42c8-41e2-be11-13dd2b094fc5 [undefined] info: Request completed: POST /api/v1/rooms 400
+2026-12-07T19:19:34.846Z Not-Found [undefined] info: hello World this is me 
+2026-12-07T19:19:38.057Z 16799d91-b57d-4bda-919c-4c021e959f73 [undefined] info: Incoming request: POST /api/v1/rooms
+2026-12-07T19:19:38.058Z 16799d91-b57d-4bda-919c-4c021e959f73 [undefined] info: Validating request body
+2026-12-07T19:19:38.059Z 16799d91-b57d-4bda-919c-4c021e959f73 [undefined] info: Request body is valid
+2026-12-07T19:19:38.176Z 16799d91-b57d-4bda-919c-4c021e959f73 [undefined] error: Room category not found: 1
+2026-12-07T19:19:38.180Z 16799d91-b57d-4bda-919c-4c021e959f73 [undefined] info: Request completed: POST /api/v1/rooms 404
+2026-12-07T19:32:06.847Z 67d694a5-e3ab-4cf9-ba56-ff80d03d0ba7 [undefined] info: Incoming request: POST /api/v1/rooms
+2026-12-07T19:32:06.848Z 67d694a5-e3ab-4cf9-ba56-ff80d03d0ba7 [undefined] info: Validating request body
+2026-12-07T19:32:06.849Z 67d694a5-e3ab-4cf9-ba56-ff80d03d0ba7 [undefined] info: Request body is valid
+2026-12-07T19:32:06.883Z 67d694a5-e3ab-4cf9-ba56-ff80d03d0ba7 [undefined] info: Request completed: POST /api/v1/rooms 202
+2026-12-07T19:35:30.282Z Not-Found [undefined] info: hello World this is me 
+2026-12-07T19:35:31.833Z Not-Found [undefined] info: hello World this is me 
+2026-12-07T19:35:32.980Z Not-Found [undefined] info: hello World this is me 
+2026-12-07T19:35:34.730Z Not-Found [undefined] info: hello World this is me 
+2026-12-07T19:35:37.670Z Not-Found [undefined] info: hello World this is me 
+2026-12-07T19:35:40.967Z Not-Found [undefined] info: hello World this is me 
+2026-12-07T19:35:42.307Z Not-Found [undefined] info: hello World this is me 
+2026-12-07T19:37:12.560Z 18a06cd2-96d2-4af4-86ba-d0a4a539be6e [undefined] info: Incoming request: POST /api/v1/rooms
+2026-12-07T19:37:12.561Z 18a06cd2-96d2-4af4-86ba-d0a4a539be6e [undefined] info: Validating request body
+2026-12-07T19:37:12.562Z 18a06cd2-96d2-4af4-86ba-d0a4a539be6e [undefined] info: Request body is valid
+2026-12-07T19:37:12.594Z 18a06cd2-96d2-4af4-86ba-d0a4a539be6e [undefined] info: Request completed: POST /api/v1/rooms 202

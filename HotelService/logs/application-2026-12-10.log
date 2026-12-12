@@ -1,0 +1,22 @@
+2026-12-10T17:57:58.711Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T18:14:27.331Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T18:14:30.047Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T18:14:33.652Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T18:19:57.222Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T18:19:59.567Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T18:20:01.702Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T18:21:22.336Z 4a3554e0-55a3-4825-a6ab-f35588302249 [undefined] info: Incoming request: POST /api/v1/rooms-generation
+2026-12-10T18:21:22.337Z 4a3554e0-55a3-4825-a6ab-f35588302249 [undefined] info: Validating request body
+2026-12-10T18:21:22.339Z 4a3554e0-55a3-4825-a6ab-f35588302249 [undefined] info: Request body is valid
+2026-12-10T18:21:56.940Z 4a3554e0-55a3-4825-a6ab-f35588302249 [undefined] info: Request completed: POST /api/v1/rooms-generation 202
+2026-12-10T18:23:51.508Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T18:24:43.818Z Not-Found [undefined] info: hello World this is me 
+2026-12-10T18:24:43.838Z Not-Found [undefined] info: Processing email job: 1
+2026-12-10T18:24:43.867Z Not-Found [undefined] error: Email job 1 failed: Start date must be in the future
+2026-12-10T18:25:03.443Z aab2a98e-7ff8-4775-adaa-95046e280bea [undefined] info: Incoming request: POST /api/v1/rooms-generation
+2026-12-10T18:25:03.444Z aab2a98e-7ff8-4775-adaa-95046e280bea [undefined] info: Validating request body
+2026-12-10T18:25:03.446Z aab2a98e-7ff8-4775-adaa-95046e280bea [undefined] info: Request body is valid
+2026-12-10T18:25:03.451Z aab2a98e-7ff8-4775-adaa-95046e280bea [undefined] info: Request completed: POST /api/v1/rooms-generation 202
+2026-12-10T18:25:03.452Z Not-Found [undefined] info: Processing email job: 2
+2026-12-10T18:25:03.476Z Not-Found [undefined] info: Room Generation is completed for :  {"roomCategoryId":2,"startDate":"2026-12-11T18:20:00Z","endDate":"2026-12-24T18:20:00Z"}
+2026-12-10T18:25:03.477Z Not-Found [undefined] info: Email job 2 completed successfully
