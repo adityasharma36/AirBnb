@@ -24,10 +24,7 @@ func NewUserController(
     }
 }
 
-func (u *UserController) CreateUser(
-    w http.ResponseWriter,
-    r *http.Request,
-) {
+func (u *UserController) CreateUser(w http.ResponseWriter,r *http.Request) {
     value := r.Context().Value(dto.UserCreateKey)
     user, ok := value.(*dto.CreateUserRequestDTO)
 

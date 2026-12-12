@@ -4,8 +4,10 @@ import (
 	"database/sql"
 	"fmt"
 	"goMod/model"
-	
+
 	"strings"
+
+	
 )
 
 type UserRoleRepository interface {
@@ -17,6 +19,7 @@ type UserRoleRepository interface {
 	HasRole(userId int64, roleName string) (bool, error)
 	HasAllRoles(userId int64, roleNames []string) (bool, error)
 	HasAnyRoles(userId int64, roleNames []string) (bool, error)
+	AssignDefaultRole(userId int64) error
 }
 
 type UserRoleRepositoryImpl struct {
@@ -138,6 +141,15 @@ func (u *UserRoleRepositoryImpl) AssignRoleToUser(userId int64, roleId int64) er
 	}
 
 	return nil
+}
+func (u* UserRoleRepositoryImpl) AssignDefaultRole(userId int64) error{
+	query := "INSERT INTO user_roles (user_id) VALUES (?)"
+
+	_,err := u.db.Exec(query,userId);
+	if err != nil{
+		return err;
+	}
+	return nil;
 }
 
 func (u *UserRoleRepositoryImpl) RemoveRoleFromUser(userId int64, roleId int64) error {

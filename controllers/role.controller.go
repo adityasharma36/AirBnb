@@ -20,6 +20,7 @@ func NewRoleController(roleService service.RoleService) *RoleController {
 		RoleService: roleService,
 	}
 }
+
 func (rc * RoleController) AssignRoleToUser(w http.ResponseWriter, r *http.Request) {
 	userId := chi.URLParam(r, "userId")
 	roleId := chi.URLParam(r, "roleId")

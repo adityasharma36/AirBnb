@@ -64,7 +64,8 @@ func (u *UserServiceImpl) CreateUser(
         email,
         hashedPassword,
     )
-	fmt.Println("this is inside user Service ", user, err)
+    // role,err := u.
+	// fmt.Println("this is inside user Service ", user, err)
     if err != nil {
         return nil, err
     }
@@ -110,4 +111,4 @@ func (u *UserServiceImpl) LoginUser(
     }
 
     return tokenString, nil
-}
+} 
