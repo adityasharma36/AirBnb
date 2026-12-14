@@ -12,7 +12,7 @@ func ConnectToDB() (*sql.DB,error){
 	cfg := mysql.Config{
 
 		User : GetString("DB_User","root"),
-		Passwd : GetString("DB_Password","root"),
+		Passwd : GetString("DB_Password","1209"),
 		Net:  GetString("DB_NET","tcp"),
 		Addr : GetString("DB_Address","127.0.0.1:3306"),
 		DBName : GetString("DB_Name","Review_DB"),

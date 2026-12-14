@@ -2,13 +2,15 @@
 
 import express from 'express'
 import { validateRequestBody } from '../../validator';
-import { roomSchema } from '../../validator/room.validator';
-import { createBulkRoomHandler } from '../../controllers/room.controller';
+import {  roomAvailbleSchema, roomBookingUpdateSchema, roomSchema } from '../../validator/room.validator';
+import { createBulkRoomHandler, getAvailableRoomHandler, updateRoomHandler } from '../../controllers/room.controller';
 
 const roomRouter = express.Router();
 
 
 
-roomRouter.post('/',validateRequestBody(roomSchema),createBulkRoomHandler);
+roomRouter.post('/generation',validateRequestBody(roomSchema),createBulkRoomHandler);
+roomRouter.get('/available',validateRequestBody(roomAvailbleSchema),getAvailableRoomHandler);
+roomRouter.post('/update',validateRequestBody(roomBookingUpdateSchema),updateRoomHandler)
 
 export default roomRouter;

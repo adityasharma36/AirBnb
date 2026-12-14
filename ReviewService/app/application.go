@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"net/http"
 	"review/config"
+	 db "review/db/repositories"
 	"time"
 )
 
@@ -12,17 +13,19 @@ type Config struct{
 }
 type Application struct{
 	Config Config
+	Store db.Storage
 }
 
 func NewApplication(c Config) * Application{
 	return &Application{
 		Config: c,
+		Store: *db.NewStorage(),
 	}
 }
 
 func NewConfig() Config{
 
-	port := config.GetString("PORT","8001");
+	port := config.GetString("PORT",":8001");
 	return Config{
 		Addr: port,
 	}
@@ -31,6 +34,13 @@ func NewConfig() Config{
 
 func (app *Application) Run() error {
 	
+	_,err := config.ConnectToDB()
+	if err != nil{
+		fmt.Println("Failed to Connect To DB",err);
+		return  nil;
+	}
+
+	fmt.Println("DB is Connected")
 
 	server := &http.Server{
 		Addr: app.Config.Addr,

@@ -8,6 +8,6 @@ const v1Router = express.Router();
 
 
 v1Router.use('/hotels', hotelRouter);
-v1Router.use('/rooms-generation',roomRouter);
+v1Router.use('/rooms',roomRouter);
 v1Router.use('/scheduler', roomSchedulerrouter);
 export default v1Router;

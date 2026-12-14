@@ -17,3 +17,15 @@ export const roomSchema = z.object({
     priceOverride: z.number().positive().optional(),
 
 })
+
+export const roomAvailbleSchema = z.object({
+    roomCategoryId: z.number(),
+    checkInDate: z.string(),
+    checkOutDate:z.string()
+    
+})
+
+export const roomBookingUpdateSchema = z.object({
+    bookingId:z.number(),
+    roomIds:z.array(z.number())
+})

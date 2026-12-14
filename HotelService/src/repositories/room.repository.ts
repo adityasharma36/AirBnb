@@ -1,4 +1,4 @@
-import { CreationAttributes } from "sequelize";
+import { CreationAttributes, Op } from "sequelize";
 import Room from "../db/model/room";
 
 
@@ -36,3 +36,23 @@ export async function findLatestDateByRoomCategoryId(roomCategoryId: number) {
             latestDate: new Date(result.latestDate)
         }));
     }
+
+export async function findByRoomCategoryIdAndDateRange(roomCategoryId:number,checkInDate:Date,checkOutDate:Date){
+    return await Room.findAll({
+        where:{
+            roomCategoryId,
+            bookingId: null,
+            dateOfAvailability:{
+                [Op.between]:[checkInDate,checkOutDate]
+            }
+        }
+    })
+}
+
+export async function updateBookingIdToRoom(bookingId : number,roomIds: number[]){
+    return await Room.update({bookingId},{
+        where:{
+            id:{[Op.in]: roomIds} 
+        }
+    })
+}

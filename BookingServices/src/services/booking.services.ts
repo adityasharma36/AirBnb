@@ -6,12 +6,32 @@ import { generateIdempotencyKey } from '../utils/generateIdempotencyKey'
 import PrismaClient from '../prisma/client'
 import { redlock } from '../config/redis.config';
 import { serverConfig } from '../config';
+import { getAvailbleRoom, updateBookingIdToRoom } from '../api/hotel.api';
 
+
+type availableRoom = {
+    id: number,
+    roomCategoryId: number,
+    dateOfAvailbiltiy: Date
+}
 export async function createBookingService(bookingDto:bookingDto){
 
     let locks;
     const ttl = serverConfig.LOCK_TTL;
     const hotelResource = `hotel:${bookingDto.hotelId}`
+    const availableRoom = await getAvailbleRoom(bookingDto.roomCategoryId,bookingDto.checkInDate,bookingDto.checkOutDate);
+
+    const checkInDate = new Date(bookingDto.checkInDate);
+
+    const checkOutDate = new Date(bookingDto.checkOutDate)
+    
+    const totalNight = Math.ceil((checkOutDate.getTime()- checkInDate.getTime() )/(1000*60*60*24));
+
+    if(availableRoom.length === 0 || availableRoom.length < totalNight){
+
+        throw new BadRequestError("No room available for given Days")
+
+    }
 
     try {
         locks = await redlock.acquire([hotelResource],ttl);
@@ -20,14 +40,20 @@ export async function createBookingService(bookingDto:bookingDto){
         const booking = await createBooking({
             userId:bookingDto.userId,
             hotelId: bookingDto.hotelId,
-            bookingAmount:bookingDto.bookingAmount
+            bookingAmount:bookingDto.bookingAmount,
+            roomCategoryId: bookingDto.roomCategoryId,
+            checkInDate: bookingDto.checkInDate,
+            checkOutDate: bookingDto.checkOutDate,
+            totalGuest: bookingDto.totalGuest
+
         })
         console.log("booking is ", booking)
         const idempotencyKey = generateIdempotencyKey();
 
         await createIdempotencyKey(idempotencyKey,booking.id);
 
-
+        await updateBookingIdToRoom(booking.id,availableRoom.map((room:availableRoom) =>room.id));
+        
         return {
             bookingId:booking.id,
             idempotencyKey:idempotencyKey
