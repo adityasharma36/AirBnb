@@ -19,7 +19,7 @@ export const roomSchema = z.object({
 })
 
 export const roomAvailbleSchema = z.object({
-    roomCategoryId: z.number(),
+    roomCategoryId: z.string(),
     checkInDate: z.string(),
     checkOutDate:z.string()
     

@@ -18,8 +18,8 @@ export async function  createBulkRoomHandler(req:Request,res:Response){
 }
 
 export async function getAvailableRoomHandler(req:Request,res:Response){
-    const {roomCategoryId,checkInDate,checkOutDate} = req.body
-    const response = await getAvailbleRoomService(roomCategoryId,checkInDate,checkOutDate);
+    const {roomCategoryId,checkInDate,checkOutDate} = req.query
+    const response = await getAvailbleRoomService(Number(roomCategoryId),checkInDate as string,checkOutDate as string);
 
     res.status(StatusCodes.OK).json({
         message:response,

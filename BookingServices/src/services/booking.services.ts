@@ -18,6 +18,9 @@ export async function createBookingService(bookingDto:bookingDto){
 
     let locks;
     const ttl = serverConfig.LOCK_TTL;
+
+    // based on available Room not hotelId
+
     const hotelResource = `hotel:${bookingDto.hotelId}`
     const availableRoom = await getAvailbleRoom(bookingDto.roomCategoryId,bookingDto.checkInDate,bookingDto.checkOutDate);
 
@@ -42,8 +45,8 @@ export async function createBookingService(bookingDto:bookingDto){
             hotelId: bookingDto.hotelId,
             bookingAmount:bookingDto.bookingAmount,
             roomCategoryId: bookingDto.roomCategoryId,
-            checkInDate: bookingDto.checkInDate,
-            checkOutDate: bookingDto.checkOutDate,
+            checkInDate: new Date(bookingDto.checkInDate),
+            checkOutDate: new Date(bookingDto.checkOutDate),
             totalGuest: bookingDto.totalGuest
 
         })
@@ -52,7 +55,7 @@ export async function createBookingService(bookingDto:bookingDto){
 
         await createIdempotencyKey(idempotencyKey,booking.id);
 
-        await updateBookingIdToRoom(booking.id,availableRoom.map((room:availableRoom) =>room.id));
+        await updateBookingIdToRoom(booking.id,availableRoom.data.map((room:availableRoom) =>room.id));
         
         return {
             bookingId:booking.id,
@@ -82,7 +85,7 @@ export async function finalizedBookingService(idempotencyKey:string){
         }
         const booking = await confirmBooking(tx,idempotencyKeyData.bookingId)
         await finalizedIdempotencyKey(tx,idempotencyKey);
-
+        // mark if booking failed 
     return booking;
 
     })
