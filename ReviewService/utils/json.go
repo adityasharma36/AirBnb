@@ -4,55 +4,45 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"github.com/go-playground/validator/v10"
 )
 
-var validate = validator.New()
 
-
-func ValidateStruct(payload any) error {
-
-	err := validate.Struct(payload)
-
-	if err != nil{
-		return err;
-	}
-	return nil;
+type SuccessResponse struct{
+	Success bool `json:"success"`
+	Message string `json:"message"`
+	Data interface{} `json:"data"`
+}
+type ErrorResponse struct{
+	Success bool `json:"success"`
+	Message string `json:"message"`
+	Error string `json:"error"`
 }
 
-func WriteJsonBody(w http.ResponseWriter,statusCode int,data interface{}){
+func WriteJsonSuccessResponse(w http.ResponseWriter,statusCode int,message string, data interface{}){
 	w.Header().Set("Content-Type","application/json")
 	w.WriteHeader(statusCode)
 
-	if err := json.NewEncoder(w).Encode(data); err != nil{
-		return
+	response := SuccessResponse{
+		Success: true,
+		Message: message,
+		Data: data,
 	}
+	json.NewEncoder(w).Encode(response)
 }
 
-func WriteJsonSuccessResponse(w http.ResponseWriter, statusCode int,message string,data interface{}){
-	
-	response := map[string]interface{}{
-		"message" : message,
-		"data": data,
-	}
-	WriteJsonBody(w,statusCode,response)
-}
+func WriteJsonErrorResponse(w http.ResponseWriter,statusCode int,message string,err error){
+	w.Header().Set("Content-Type","application/json")
+	w.WriteHeader(statusCode)
 
-func WriteJsonErrResponse(w http.ResponseWriter,statusCode int ,message string,err error){
-	response := map[string]interface{}{
-		"message":message,
-	}
+
+	errorMesage := ""
 	if err != nil{
-		response["error"] = err.Error()
+		errorMesage = err.Error()
 	}
-	WriteJsonBody(w,statusCode,response)
-}
-
-func ReadJsonBody(r * http.Request,payload any) error {
-	err := json.NewDecoder(r.Body).Decode(payload)
-
-	if err != nil{
-		return err
+	response := ErrorResponse{
+		Success: false,
+		Message: message,
+		Error: errorMesage,
 	}
-	return nil;
+	json.NewEncoder(w).Encode(response)
 }
