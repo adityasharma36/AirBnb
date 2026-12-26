@@ -6,8 +6,10 @@ import (
 	"fmt"
 	"goMod/model"
 
-	
+	mysql "github.com/go-sql-driver/mysql"
 )
+
+var ErrRoleAlreadyExists = errors.New("role already exists")
 
 type RolesRepository interface{
 	GetRoleById(id int64) (*model.Role,error)
@@ -39,7 +41,7 @@ func (r * RolesRepositoryImpl) GetRoleById(id int64) (*model.Role,error){
 		if errors.Is(err,sql.ErrNoRows){
 			return nil,sql.ErrNoRows
 		}
-		return nil,fmt.Errorf("fetch User Based on id ",err);
+		return nil, fmt.Errorf("fetch role by id: %w", err)
 	}
 	return role,nil;
 
@@ -58,10 +60,9 @@ func (r* RolesRepositoryImpl) GetRoleByName(name string) (*model.Role,error){
 func (r * RolesRepositoryImpl ) GetAllRole() ([]*model.Role,error){
 	query := `SELECT id ,name,description,created_at,updated_at from roles`;
 
-	rows,err := r.db.Query(query);
-
-	if err != nil{
-		return nil,err
+	rows, err := r.db.Query(query)
+	if err != nil {
+		return nil, err
 	}
 
 	defer rows.Close()
@@ -87,12 +88,15 @@ func (r * RolesRepositoryImpl) CreatedRole(name string, description string) (*mo
 	result,err := r.db.Exec(query,name,description);
 
 	if err != nil{
+		var mysqlErr *mysql.MySQLError
+		if errors.As(err, &mysqlErr) && mysqlErr.Number == 1062 {
+			return nil, ErrRoleAlreadyExists
+		}
 		return nil,err
 	}
-	id,err := result.LastInsertId()
-
-	if err != nil{
-		return nil,err
+	id, err := result.LastInsertId()
+	if err != nil {
+		return nil, err
 	}
 
 	return &model.Role{
@@ -122,20 +126,25 @@ func (r* RolesRepositoryImpl) DeleteRoleById(id int64) error {
 	return nil;
 }
 
-func (r* RolesRepositoryImpl) UpdateRole(id int64,name string,description string) (*model.Role,error){
+func (r *RolesRepositoryImpl) UpdateRole(id int64, name string, description string) (*model.Role, error) {
 
-	query := `UPDATE roles SET name = ? description = ? updated_at = NOW() WHERE id = ?`;
+	query := `UPDATE roles SET name = ?, description = ?, updated_at = NOW() WHERE id = ?`
 
-	_,err := r.db.Exec(query,name,description,id)
+	result, err := r.db.Exec(query, name, description, id)
 
 	if err != nil {
-		return nil,err
+		var mysqlErr *mysql.MySQLError
+		if errors.As(err, &mysqlErr) && mysqlErr.Number == 1062 {
+			return nil, ErrRoleAlreadyExists
+		}
+		return nil, err
 	}
-	return &model.Role{
-		Id: id,
-		Name:  name,
-		Description: description,
-		CreatedAt: "",   // this will be set by db 
-		UpdatedAt: "",
-	},nil;
+	rowsAffected, err := result.RowsAffected()
+	if err != nil {
+		return nil, err
+	}
+	if rowsAffected == 0 {
+		return nil, sql.ErrNoRows
+	}
+	return r.GetRoleById(id)
 }

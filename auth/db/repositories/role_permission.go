@@ -2,8 +2,11 @@ package db
 
 import (
 	"database/sql"
-	
+	"errors"
 	"goMod/model"
+	"time"
+
+	mysql "github.com/go-sql-driver/mysql"
 )
 
 type RolePermissionRepository interface {
@@ -67,6 +70,15 @@ func (rp *RolePermissionRepositoryImpl) AddPermissionToRole(roleId int64, permis
 	query := "INSERT INTO role_permissions (role_id, permission_id, created_at, updated_at) VALUES (?, ?, NOW(), NOW())"
 	result, err := rp.db.Exec(query, roleId, permissionId)
 	if err != nil {
+		var mysqlErr *mysql.MySQLError
+		if errors.As(err, &mysqlErr) {
+			if mysqlErr.Number == 1062 {
+				return nil, ErrRoleAlreadyAssigned
+			}
+			if mysqlErr.Number == 1452 {
+				return nil, ErrReferenceNotFound
+			}
+		}
 		return nil, err
 	}
 
@@ -75,12 +87,13 @@ func (rp *RolePermissionRepositoryImpl) AddPermissionToRole(roleId int64, permis
 		return nil, err
 	}
 
+	now := time.Now().Format(time.RFC3339)
 	return &model.RolePermission{
 		Id:           id,
 		RoleId:       roleId,
 		PermissionId: permissionId,
-		CreatedAt:    "NOW()",
-		UpdatedAt:    "NOW()",
+		CreatedAt:    now,
+		UpdatedAt:    now,
 	}, nil
 }
 

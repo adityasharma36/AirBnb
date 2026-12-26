@@ -1,7 +1,10 @@
 package controllers
 
 import (
+	"database/sql"
+	"errors"
 	"fmt"
+	db "goMod/db/repositories"
 	"goMod/dto"
 	"goMod/service"
 	"goMod/utils/helper"
@@ -21,7 +24,7 @@ func NewRoleController(roleService service.RoleService) *RoleController {
 	}
 }
 
-func (rc * RoleController) AssignRoleToUser(w http.ResponseWriter, r *http.Request) {
+func (rc *RoleController) AssignRoleToUser(w http.ResponseWriter, r *http.Request) {
 	userId := chi.URLParam(r, "userId")
 	roleId := chi.URLParam(r, "roleId")
 	if userId == "" {
@@ -47,16 +50,23 @@ func (rc * RoleController) AssignRoleToUser(w http.ResponseWriter, r *http.Reque
 
 	err = rc.RoleService.AssignRoleToUser(userIdInt, roleIdInt)
 	if err != nil {
+		if errors.Is(err, db.ErrRoleAlreadyAssigned) {
+			helper.WriteJsonErrResponse(w, http.StatusConflict, "Role is already assigned to user", err)
+			return
+		}
+		if errors.Is(err, db.ErrReferenceNotFound) {
+			helper.WriteJsonErrResponse(w, http.StatusNotFound, "User or role not found", err)
+			return
+		}
 		helper.WriteJsonErrResponse(w, http.StatusInternalServerError, "Failed to assign role to user", err)
 		return
 	}
 
 	helper.WriteJsonSucResp(w, http.StatusOK, "Role assigned to user successfully", nil)
-
 }
 
 func (rc *RoleController) GetRoleById(w http.ResponseWriter, r *http.Request) {
-	roleId := chi.URLParam(r, "id") // Extract role ID from URL parameters
+	roleId := chi.URLParam(r, "id")
 	if roleId == "" {
 		helper.WriteJsonErrResponse(w, http.StatusBadRequest, "Role ID is required", fmt.Errorf("missing role ID"))
 		return
@@ -68,17 +78,20 @@ func (rc *RoleController) GetRoleById(w http.ResponseWriter, r *http.Request) {
 	}
 	role, err := rc.RoleService.GetRoleById(id)
 	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			helper.WriteJsonErrResponse(w, http.StatusNotFound, "Role not found", fmt.Errorf("role with ID %s not found", roleId))
+			return
+		}
 		helper.WriteJsonErrResponse(w, http.StatusInternalServerError, "Failed to fetch role", err)
 		return
 	}
 
 	if role == nil {
-		helper.WriteJsonErrResponse(w, http.StatusNotFound, "Role not found", fmt.Errorf("role with ID  not found", roleId))
+		helper.WriteJsonErrResponse(w, http.StatusNotFound, "Role not found", fmt.Errorf("role with ID %s not found", roleId))
 		return
 	}
 
 	helper.WriteJsonSucResp(w, http.StatusOK, "Role fetched successfully", role)
-
 }
 
 func (rc *RoleController) GetAllRoles(w http.ResponseWriter, r *http.Request) {
@@ -96,6 +109,10 @@ func (rc *RoleController) CreateRole(w http.ResponseWriter, r *http.Request) {
 
 	role, err := rc.RoleService.CreateRole(payload.Name, payload.Description)
 	if err != nil {
+		if errors.Is(err, db.ErrRoleAlreadyExists) {
+			helper.WriteJsonErrResponse(w, http.StatusConflict, "Role already exists", err)
+			return
+		}
 		helper.WriteJsonErrResponse(w, http.StatusInternalServerError, "Failed to create role", err)
 		return
 	}
@@ -120,6 +137,14 @@ func (rc *RoleController) UpdateRole(w http.ResponseWriter, r *http.Request) {
 
 	role, err := rc.RoleService.UpdateRole(id, payload.Name, payload.Description)
 	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			helper.WriteJsonErrResponse(w, http.StatusNotFound, "Role not found", fmt.Errorf("role with ID %s not found", roleId))
+			return
+		}
+		if errors.Is(err, db.ErrRoleAlreadyExists) {
+			helper.WriteJsonErrResponse(w, http.StatusConflict, "Role name already exists", err)
+			return
+		}
 		helper.WriteJsonErrResponse(w, http.StatusInternalServerError, "Failed to update role", err)
 		return
 	}
@@ -142,6 +167,10 @@ func (rc *RoleController) DeleteRole(w http.ResponseWriter, r *http.Request) {
 
 	err = rc.RoleService.DeleteRoleById(id)
 	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			helper.WriteJsonErrResponse(w, http.StatusNotFound, "Role not found", fmt.Errorf("role with ID %s not found", roleId))
+			return
+		}
 		helper.WriteJsonErrResponse(w, http.StatusInternalServerError, "Failed to delete role", err)
 		return
 	}
@@ -188,6 +217,14 @@ func (rc *RoleController) AssignPermissionToRole(w http.ResponseWriter, r *http.
 
 	rolePermission, err := rc.RoleService.AddPermissionToRole(id, payload.PermissionId)
 	if err != nil {
+		if errors.Is(err, db.ErrRoleAlreadyAssigned) {
+			helper.WriteJsonErrResponse(w, http.StatusConflict, "Permission is already assigned to role", err)
+			return
+		}
+		if errors.Is(err, db.ErrReferenceNotFound) {
+			helper.WriteJsonErrResponse(w, http.StatusNotFound, "Role or permission not found", err)
+			return
+		}
 		helper.WriteJsonErrResponse(w, http.StatusInternalServerError, "Failed to assign permission to role", err)
 		return
 	}
@@ -212,6 +249,10 @@ func (rc *RoleController) RemovePermissionFromRole(w http.ResponseWriter, r *htt
 
 	err = rc.RoleService.RemovePermissionFromRole(id, payload.PermissionId)
 	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			helper.WriteJsonErrResponse(w, http.StatusNotFound, "Role permission mapping not found", err)
+			return
+		}
 		helper.WriteJsonErrResponse(w, http.StatusInternalServerError, "Failed to remove permission from role", err)
 		return
 	}
@@ -221,7 +262,7 @@ func (rc *RoleController) RemovePermissionFromRole(w http.ResponseWriter, r *htt
 
 func (rc *RoleController) GetAllRolePermissions(w http.ResponseWriter, r *http.Request) {
 	rolePermissions, err := rc.RoleService.GetAllRolePermissions()
-	fmt.Println("rolePermission here : ",rolePermissions);
+	fmt.Println("rolePermission here : ", rolePermissions)
 	if err != nil {
 		helper.WriteJsonErrResponse(w, http.StatusInternalServerError, "Failed to fetch all role permissions", err)
 		return

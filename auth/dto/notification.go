@@ -17,7 +17,7 @@ package dto
 // }
 type NotificationDTO struct {
 	To  string `json:"to" validate:"required"`
-	Subject string `json:"subject" validate:"required min= 5,max = 200"`
+	Subject string `json:"subject" validate:"required,min=5,max=200"`
 	TemplateID string `json:"templateid" validate:"required"`
 	Params  map[string]any `json:"params"`
 }

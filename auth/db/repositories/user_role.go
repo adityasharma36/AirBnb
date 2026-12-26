@@ -2,12 +2,17 @@ package db
 
 import (
 	"database/sql"
+	"errors"
 	"fmt"
 	"goMod/model"
-
 	"strings"
 
-	
+	mysql "github.com/go-sql-driver/mysql"
+)
+
+var (
+	ErrRoleAlreadyAssigned = errors.New("role already assigned to user")
+	ErrReferenceNotFound   = errors.New("referenced user or role not found")
 )
 
 type UserRoleRepository interface {
@@ -68,16 +73,15 @@ func (u *UserRoleRepositoryImpl) HasAnyRoles(userId int64, roleNames []string) (
 	if len(roleNames) == 0 {
         return true, nil // If no roles are specified, return true
     }
-	placeholders := strings.Repeat("?",len(roleNames));
-	placeholders = placeholders[:len(placeholders)-1];
-    query := fmt.Sprintf("SELECT COUNT(*) > 0 FROM user_roles ur INNER JOIN roles r ON ur.role_id = r.id WHERE ur.user_id = ? AND r.name IN (%s)",placeholders);
-	
-	args := make([]interface{},0,1+len(roleNames));
-	args = append(args,userId);
-	for _ , roleName := range roleNames {
-		args = append(args,roleName)
+	placeholders := strings.TrimRight(strings.Repeat("?,", len(roleNames)), ",")
+	query := fmt.Sprintf("SELECT COUNT(*) > 0 FROM user_roles ur INNER JOIN roles r ON ur.role_id = r.id WHERE ur.user_id = ? AND r.name IN (%s)", placeholders)
+
+	args := make([]interface{}, 0, 1+len(roleNames))
+	args = append(args, userId)
+	for _, roleName := range roleNames {
+		args = append(args, roleName)
 	}
-    row := u.db.QueryRow(query,args)
+	row := u.db.QueryRow(query, args...)
 
     var hasAnyRole bool 
     if err := row.Scan(&hasAnyRole); err != nil {
@@ -137,19 +141,48 @@ func (u *UserRoleRepositoryImpl) AssignRoleToUser(userId int64, roleId int64) er
 
 	_, err := u.db.Exec(query, userId, roleId)
 	if err != nil {
+		var mysqlErr *mysql.MySQLError
+		if errors.As(err, &mysqlErr) {
+			if mysqlErr.Number == 1062 {
+				return ErrRoleAlreadyAssigned
+			}
+			if mysqlErr.Number == 1452 {
+				return ErrReferenceNotFound
+			}
+		}
 		return err
 	}
 
 	return nil
 }
-func (u* UserRoleRepositoryImpl) AssignDefaultRole(userId int64) error{
-	query := "INSERT INTO user_roles (user_id) VALUES (?)"
+func (u *UserRoleRepositoryImpl) AssignDefaultRole(userId int64) error {
+	query := `
+		INSERT INTO user_roles (user_id, role_id)
+		SELECT ?, id FROM roles WHERE name = 'user'
+	`
 
-	_,err := u.db.Exec(query,userId);
-	if err != nil{
-		return err;
+	result, err := u.db.Exec(query, userId)
+	if err != nil {
+		var mysqlErr *mysql.MySQLError
+		if errors.As(err, &mysqlErr) {
+			if mysqlErr.Number == 1062 {
+				return ErrRoleAlreadyAssigned
+			}
+			if mysqlErr.Number == 1452 {
+				return ErrReferenceNotFound
+			}
+		}
+		return err
 	}
-	return nil;
+
+	rowsAffected, err := result.RowsAffected()
+	if err != nil {
+		return err
+	}
+	if rowsAffected == 0 {
+		return fmt.Errorf("%w: user", ErrDefaultRoleNotFound)
+	}
+	return nil
 }
 
 func (u *UserRoleRepositoryImpl) RemoveRoleFromUser(userId int64, roleId int64) error {

@@ -19,7 +19,7 @@ func ConectToDb() (*sql.DB,error){
 
 	cfg := mysql.Config{
     User:             config.GetString("DB_User" , "root"),
-    Passwd:           config.GetString("DB_Passwd","root"),
+    Passwd:           config.GetString("DB_Passwd","1209"),
     Net:              config.GetString("DB_NET","tcp"),
     Addr:             config.GetString("DB_Addr","127.0.0.1:3306"),
     DBName:           config.GetString("DB_Name","auth_dev"),
@@ -46,7 +46,7 @@ func ConectToDb() (*sql.DB,error){
 	if ping != nil{
 		return nil,&appError.DatabaseError{
 			Message: "ping Error occured",
-			Err: err,
+			Err: ping,
 		};
 	}
 	

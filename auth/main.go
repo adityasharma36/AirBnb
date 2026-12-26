@@ -4,33 +4,19 @@ import (
 	"fmt"
 	"goMod/app"
 	"goMod/config"
-
-	
 )
 
-func main(){
-
-	
-
-
-	// log := logger.CreateLogger()
-
-	// defer log.Sync()
-
-	// zap.ReplaceGlobals(log);
-	
-
-	config.Load()
-	fmt.Println("env load successful")
+func main() {
+	if err := config.Load(); err != nil {
+		fmt.Println("warning: .env not loaded, using defaults/environment:", err)
+	} else {
+		fmt.Println("env load successful")
+	}
 
 	cfg := app.NewConfig()
-	app := app.NewApplication(cfg);
-	if err := app.Run(); err != nil {
-        fmt.Println("application stopped", err)
-    }
-	app.Run()
+	application := app.NewApplication(cfg)
+	if err := application.Run(); err != nil {
+		fmt.Println("application stopped:", err)
+	}
 	fmt.Println("Completed here")
-
-
-
 }
