@@ -3,6 +3,11 @@ import { AppError } from "../utils/errors/app.error";
 
 export const appErrorHandler = (err: AppError, req: Request, res: Response, next: NextFunction) => {
 
+    if (typeof err?.statusCode !== "number") {
+        next(err);
+        return;
+    }
+
     console.log(err);
 
     res.status(err.statusCode).json({

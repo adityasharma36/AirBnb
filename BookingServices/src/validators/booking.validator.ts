@@ -7,6 +7,7 @@ export const bookingSchema = z.object({
     hotelId:z.number(),
     bookingAmount:z.number(),
     roomCategoryId: z.number(),
+    totalGuest: z.number().int().positive().optional(),
     checkInDate: z.string(),
     checkOutDate : z.string()
     

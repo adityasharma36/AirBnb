@@ -4,7 +4,7 @@ export type bookingDto = {
     hotelId:number,
     roomCategoryId: number
     bookingAmount:number
-    totalGuest : number,
+    totalGuest?: number,
     checkInDate : string,
     checkOutDate : string
 }

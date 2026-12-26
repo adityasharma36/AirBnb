@@ -1,7 +1,6 @@
-
 import { bookingDto } from '../dto/booking.dto';
 import { confirmBooking, createBooking, createIdempotencyKey, finalizedIdempotencyKey, getIdempotencyKeyWithLock } from '../repositories/booking.repositories'
-import { BadRequestError,  InternalServerError,  NotFoundError } from '../utils/errors/app.error';
+import { BadRequestError, InternalServerError, NotFoundError } from '../utils/errors/app.error';
 import { generateIdempotencyKey } from '../utils/generateIdempotencyKey'
 import PrismaClient from '../prisma/client'
 import { redlock } from '../config/redis.config';
@@ -12,82 +11,109 @@ import { getAvailbleRoom, updateBookingIdToRoom } from '../api/hotel.api';
 type availableRoom = {
     id: number,
     roomCategoryId: number,
-    dateOfAvailbiltiy: Date
+    dateOfAvailability: string | Date
 }
-export async function createBookingService(bookingDto:bookingDto){
 
-    let locks;
+function toDateKey(value: string | Date): string {
+    return new Date(value).toISOString().slice(0, 10);
+}
+
+export async function createBookingService(bookingDto: bookingDto) {
     const ttl = serverConfig.LOCK_TTL;
 
-    // based on available Room not hotelId
-
-    const hotelResource = `hotel:${bookingDto.hotelId}`
-    const availableRoom = await getAvailbleRoom(bookingDto.roomCategoryId,bookingDto.checkInDate,bookingDto.checkOutDate);
-
     const checkInDate = new Date(bookingDto.checkInDate);
+    const checkOutDate = new Date(bookingDto.checkOutDate);
 
-    const checkOutDate = new Date(bookingDto.checkOutDate)
-    
-    const totalNight = Math.ceil((checkOutDate.getTime()- checkInDate.getTime() )/(1000*60*60*24));
+    if (Number.isNaN(checkInDate.getTime()) || Number.isNaN(checkOutDate.getTime())) {
+        throw new BadRequestError("Invalid checkInDate or checkOutDate");
+    }
 
-    if(availableRoom.length === 0 || availableRoom.length < totalNight){
+    const totalNight = Math.ceil((checkOutDate.getTime() - checkInDate.getTime()) / (1000 * 60 * 60 * 24));
+    if (totalNight <= 0) {
+        throw new BadRequestError("checkOutDate must be after checkInDate");
+    }
 
-        throw new BadRequestError("No room available for given Days")
+    const hotelResource = `hotel:${bookingDto.hotelId}`;
+    const availableRoomResponse = await getAvailbleRoom(
+        bookingDto.roomCategoryId,
+        bookingDto.checkInDate,
+        bookingDto.checkOutDate
+    );
 
+    const rooms: availableRoom[] = Array.isArray(availableRoomResponse)
+        ? availableRoomResponse
+        : (availableRoomResponse?.message ?? availableRoomResponse?.data ?? []);
+
+    // Select one available room per night in [checkInDate, checkOutDate)
+    const checkInKey = toDateKey(checkInDate);
+    const checkOutKey = toDateKey(checkOutDate);
+    const roomByNight = new Map<string, availableRoom>();
+    for (const room of rooms) {
+        const dateKey = toDateKey(room.dateOfAvailability);
+        if (dateKey >= checkInKey && dateKey < checkOutKey && !roomByNight.has(dateKey)) {
+            roomByNight.set(dateKey, room);
+        }
+    }
+
+    const selectedRooms = Array.from(roomByNight.values());
+    if (selectedRooms.length < totalNight) {
+        throw new BadRequestError("No room available for given Days");
+    }
+
+    let lock;
+    try {
+        lock = await redlock.acquire([hotelResource], ttl);
+        console.log('locks acquire', lock);
+    } catch (error) {
+        console.error('Failed to acquire lock:', error);
+        throw new InternalServerError('hotel already booked');
     }
 
     try {
-        locks = await redlock.acquire([hotelResource],ttl);
-        console.log('locks acquire', locks);
-
         const booking = await createBooking({
-            userId:bookingDto.userId,
+            userId: bookingDto.userId,
             hotelId: bookingDto.hotelId,
-            bookingAmount:bookingDto.bookingAmount,
+            bookingAmount: bookingDto.bookingAmount,
             roomCategoryId: bookingDto.roomCategoryId,
-            checkInDate: new Date(bookingDto.checkInDate),
-            checkOutDate: new Date(bookingDto.checkOutDate),
-            totalGuest: bookingDto.totalGuest
+            checkInDate,
+            checkOutDate,
+            ...(bookingDto.totalGuest !== undefined ? { totalGuest: bookingDto.totalGuest } : {})
+        });
+        console.log("booking is ", booking);
 
-        })
-        console.log("booking is ", booking)
         const idempotencyKey = generateIdempotencyKey();
+        await createIdempotencyKey(idempotencyKey, booking.id);
 
-        await createIdempotencyKey(idempotencyKey,booking.id);
+        await updateBookingIdToRoom(
+            booking.id,
+            selectedRooms.map((room) => room.id)
+        );
 
-        await updateBookingIdToRoom(booking.id,availableRoom.data.map((room:availableRoom) =>room.id));
-        
         return {
-            bookingId:booking.id,
-            idempotencyKey:idempotencyKey
-            }   
-         } 
-    catch (error) {
-        throw new InternalServerError('hotel already booked')
+            bookingId: booking.id,
+            idempotencyKey
+        };
+    } catch (error) {
+        console.error('Failed to create booking:', error);
+        throw error;
+    } finally {
+        await lock.release().catch((err) => console.error('Failed to release lock:', err));
     }
-    
-  
-
 }
 
-export async function finalizedBookingService(idempotencyKey:string){
+export async function finalizedBookingService(idempotencyKey: string) {
+    return await PrismaClient.$transaction(async (tx) => {
+        const idempotencyKeyData = await getIdempotencyKeyWithLock(tx, idempotencyKey);
 
-    return await PrismaClient.$transaction(async (tx)=>{
-
-         const idempotencyKeyData = await getIdempotencyKeyWithLock(tx,idempotencyKey);
-
-        if(!idempotencyKeyData){
-            throw new NotFoundError("idempotencyKey not found")
+        if (!idempotencyKeyData) {
+            throw new NotFoundError("idempotencyKey not found");
         }
 
-        if(idempotencyKeyData.finalized){
-            throw new BadRequestError("idempotencyKey already finalized ")
+        if (idempotencyKeyData.finalized) {
+            throw new BadRequestError("idempotencyKey already finalized ");
         }
-        const booking = await confirmBooking(tx,idempotencyKeyData.bookingId)
-        await finalizedIdempotencyKey(tx,idempotencyKey);
-        // mark if booking failed 
-    return booking;
-
-    })
-    
+        const booking = await confirmBooking(tx, idempotencyKeyData.bookingId);
+        await finalizedIdempotencyKey(tx, idempotencyKey);
+        return booking;
+    });
 }

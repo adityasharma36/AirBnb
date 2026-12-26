@@ -1,0 +1,43 @@
+2026-12-26T18:52:53.007Z Not-Found [undefined] info: Room availability extension scheduler started - running every 0 0 * * *
+2026-12-26T18:52:53.007Z Not-Found [undefined] info: hello World this is me 
+2026-12-26T18:55:09.414Z 0579daa8-ed31-4dc3-b5ef-1d32d2cb9386 [undefined] info: Incoming request: GET /api/v1/hotels
+2026-12-26T18:55:09.451Z 0579daa8-ed31-4dc3-b5ef-1d32d2cb9386 [undefined] info: Hotels found: 15
+2026-12-26T18:55:09.455Z 0579daa8-ed31-4dc3-b5ef-1d32d2cb9386 [undefined] info: Request completed: GET /api/v1/hotels 200
+2026-12-26T18:55:59.538Z 749b0dbc-1af1-458d-80a5-7993d9389021 [undefined] info: Incoming request: POST /api/v1/hotels
+2026-12-26T18:55:59.539Z 749b0dbc-1af1-458d-80a5-7993d9389021 [undefined] info: Validating request body
+2026-12-26T18:55:59.540Z 749b0dbc-1af1-458d-80a5-7993d9389021 [undefined] info: Request body is valid
+2026-12-26T18:55:59.553Z 749b0dbc-1af1-458d-80a5-7993d9389021 [undefined] info: Hotel created: 16
+2026-12-26T18:55:59.554Z 749b0dbc-1af1-458d-80a5-7993d9389021 [undefined] info: Request completed: POST /api/v1/hotels 201
+2026-12-26T18:56:03.991Z 67496556-da1e-4674-a26a-df76f75816ad [undefined] info: Incoming request: GET /api/v1/hotels
+2026-12-26T18:56:03.994Z 67496556-da1e-4674-a26a-df76f75816ad [undefined] info: Hotels found: 16
+2026-12-26T18:56:03.995Z 67496556-da1e-4674-a26a-df76f75816ad [undefined] info: Request completed: GET /api/v1/hotels 200
+2026-12-26T18:56:42.114Z e4bfbcf9-cba0-481b-aa0e-574153faaefa [undefined] info: Incoming request: GET /api/v1/hotel/5
+2026-12-26T18:56:42.116Z e4bfbcf9-cba0-481b-aa0e-574153faaefa [undefined] info: Request completed: GET /api/v1/hotel/5 404
+2026-12-26T18:56:46.084Z bc63ace6-c241-4aaf-a9f8-fd76ca5abbfa [undefined] info: Incoming request: GET /api/v1/hotels/5
+2026-12-26T18:56:46.092Z bc63ace6-c241-4aaf-a9f8-fd76ca5abbfa [undefined] info: Hotel found: 5
+2026-12-26T18:56:46.093Z bc63ace6-c241-4aaf-a9f8-fd76ca5abbfa [undefined] info: Request completed: GET /api/v1/hotels/5 200
+2026-12-26T18:58:03.920Z d551cf64-7034-4aa1-8068-a95e31261d00 [undefined] info: Incoming request: DELETE /api/v1/hotels/5
+2026-12-26T18:58:03.930Z d551cf64-7034-4aa1-8068-a95e31261d00 [undefined] info: Hotel soft deleted: 5
+2026-12-26T18:58:03.931Z d551cf64-7034-4aa1-8068-a95e31261d00 [undefined] info: Request completed: DELETE /api/v1/hotels/5 200
+2026-12-26T19:04:43.152Z 3d4b0b86-5f96-4bfd-b931-83d6b669e417 [undefined] info: Incoming request: GET /api/v1/rooms/available?roomCategoryId=1&checkInDate=2026-12-28&checkOutDate=2026-12-30
+2026-12-26T19:04:43.163Z 3d4b0b86-5f96-4bfd-b931-83d6b669e417 [undefined] info: Request completed: GET /api/v1/rooms/available?roomCategoryId=1&checkInDate=2026-12-28&checkOutDate=2026-12-30 200
+2026-12-26T19:05:07.537Z a19804ae-0984-4a74-8919-66041c3268c0 [undefined] info: Incoming request: GET /api/v1/rooms/available?roomCategoryId=1&checkInDate=2026-12-28&checkOutDate=2026-12-29
+2026-12-26T19:05:07.544Z a19804ae-0984-4a74-8919-66041c3268c0 [undefined] info: Request completed: GET /api/v1/rooms/available?roomCategoryId=1&checkInDate=2026-12-28&checkOutDate=2026-12-29 200
+2026-12-26T19:06:51.236Z 32fdf183-87c6-42a2-9c28-d5be6f7f076a [undefined] info: Incoming request: GET /api/v1/rooms/available?roomCategoryId=2&checkInDate=2026-12-28&checkOutDate=2026-12-29
+2026-12-26T19:06:51.241Z 32fdf183-87c6-42a2-9c28-d5be6f7f076a [undefined] info: Request completed: GET /api/v1/rooms/available?roomCategoryId=2&checkInDate=2026-12-28&checkOutDate=2026-12-29 200
+2026-12-26T19:11:39.889Z ed97f4ef-abf7-4794-acc6-99c34557e881 [undefined] info: Incoming request: POST /api/v1/booking
+2026-12-26T19:11:39.891Z ed97f4ef-abf7-4794-acc6-99c34557e881 [undefined] info: Request completed: POST /api/v1/booking 404
+2026-12-26T19:15:56.338Z d57f2cf3-00bb-48d1-b450-fa460dfa66da [undefined] info: Incoming request: GET /api/v1//rooms/available?roomCategoryId=2&checkInDate=2026-12-28T00:00:00.000Z&checkOutDate=2026-12-30T00:00:00.000Z
+2026-12-26T19:15:56.339Z d57f2cf3-00bb-48d1-b450-fa460dfa66da [undefined] info: Request completed: GET /api/v1//rooms/available?roomCategoryId=2&checkInDate=2026-12-28T00:00:00.000Z&checkOutDate=2026-12-30T00:00:00.000Z 404
+2026-12-26T19:17:33.883Z b8f0f70e-8d65-46c6-af48-0ee831ad1248 [undefined] info: Incoming request: GET /api/v1//rooms/available?roomCategoryId=2&checkInDate=2026-12-28T00:00:00.000Z&checkOutDate=2026-12-30T00:00:00.000Z
+2026-12-26T19:17:33.883Z b8f0f70e-8d65-46c6-af48-0ee831ad1248 [undefined] info: Request completed: GET /api/v1//rooms/available?roomCategoryId=2&checkInDate=2026-12-28T00:00:00.000Z&checkOutDate=2026-12-30T00:00:00.000Z 404
+2026-12-26T19:18:45.284Z 8a06cb0e-6394-49bb-82ed-c00e0a20d76a [undefined] info: Incoming request: GET /api/v1//rooms/available?roomCategoryId=2&checkInDate=2026-12-28&checkOutDate=2026-12-30
+2026-12-26T19:18:45.284Z 8a06cb0e-6394-49bb-82ed-c00e0a20d76a [undefined] info: Request completed: GET /api/v1//rooms/available?roomCategoryId=2&checkInDate=2026-12-28&checkOutDate=2026-12-30 404
+2026-12-26T19:22:00.489Z 2cd90015-1af8-4789-8bf3-08ba0e841181 [undefined] info: Incoming request: GET /api/v1/rooms/available?roomCategoryId=2&checkInDate=2026-12-28T00:00:00.000Z&checkOutDate=2026-12-30T00:00:00.000Z
+2026-12-26T19:22:00.515Z 2cd90015-1af8-4789-8bf3-08ba0e841181 [undefined] info: Request completed: GET /api/v1/rooms/available?roomCategoryId=2&checkInDate=2026-12-28T00:00:00.000Z&checkOutDate=2026-12-30T00:00:00.000Z 200
+2026-12-26T19:22:00.685Z 77012f58-0267-41f8-9cfe-bd574bb604f8 [undefined] info: Incoming request: POST /api/v1/rooms/update
+2026-12-26T19:22:00.685Z 77012f58-0267-41f8-9cfe-bd574bb604f8 [undefined] info: Validating request body
+2026-12-26T19:22:00.686Z 77012f58-0267-41f8-9cfe-bd574bb604f8 [undefined] info: Request body is valid
+2026-12-26T19:22:00.690Z 77012f58-0267-41f8-9cfe-bd574bb604f8 [undefined] info: Request completed: POST /api/v1/rooms/update 200
+2026-12-26T19:22:34.044Z 8a323932-6380-41cc-adde-9b8300cff377 [undefined] info: Incoming request: GET /api/v1/rooms/available?roomCategoryId=2&checkInDate=2026-12-28&checkOutDate=2026-12-29
+2026-12-26T19:22:34.050Z 8a323932-6380-41cc-adde-9b8300cff377 [undefined] info: Request completed: GET /api/v1/rooms/available?roomCategoryId=2&checkInDate=2026-12-28&checkOutDate=2026-12-29 200
