@@ -4,7 +4,11 @@ import (
 	"fmt"
 	"net/http"
 	"review/config"
-	 db "review/db/repositories"
+	controllers "review/controller"
+	"review/db/repositories"
+	db "review/db/repositories"
+	"review/router"
+	"review/service"
 	"time"
 )
 
@@ -34,17 +38,21 @@ func NewConfig() Config{
 
 func (app *Application) Run() error {
 	
-	_,err := config.ConnectToDB()
+	db,err := config.ConnectToDB()
 	if err != nil{
 		fmt.Println("Failed to Connect To DB",err);
 		return  nil;
 	}
 
 	fmt.Println("DB is Connected")
+	rr := repositories.NewReviewRepository(db);
+	rs := service.NewReviewService(rr);
+	rc := controllers.NewReviewController(rs);
+	rRouter := router.NewReviewRouter(rc);
 
 	server := &http.Server{
 		Addr: app.Config.Addr,
-		Handler: nil,
+		Handler: router.SetupRouter(rRouter),
 		ReadTimeout: 10 * time.Second,
 		WriteTimeout: 10* time.Second,
 	}
