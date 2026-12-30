@@ -22,6 +22,7 @@ func SetUpRouter(
 	chiRouter := chi.NewRouter()
 
 	chiRouter.Use(chiMiddleware.Logger)
+	chiRouter.Use(middleware.CORSMiddleware)
 	chiRouter.Use(middleware.StripIdentityHeaders)
 	chiRouter.Use(middleware.RateLimitMiddleware(limiter, rateLimitConfig))
 

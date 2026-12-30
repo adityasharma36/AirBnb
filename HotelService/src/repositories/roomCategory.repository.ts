@@ -18,6 +18,19 @@ export async function findRoomById(id: number) {
     return roomCategory;
 }
 
+export async function findAllRoomCategories(hotelId?: number) {
+    const where: { deletedAt: null; hotelId?: number } = {
+        deletedAt: null,
+    };
+    if (hotelId !== undefined && !Number.isNaN(hotelId)) {
+        where.hotelId = hotelId;
+    }
+    return await RoomCategory.findAll({
+        where,
+        order: [['id', 'ASC']],
+    });
+}
+
 export async function findByRoomCategoryIdAndDate(roomCategoryId : number,currentDate:Date){
     return await Hotel.findOne({
         where:{

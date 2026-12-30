@@ -35,7 +35,7 @@ func NewConfig() Config {
 		Addr:                   config.GetString("PORT", ":8081"),
 		AuthServiceURL:         config.GetString("AUTH_SERVICE_URL", "http://localhost:8080"),
 		HotelServiceURL:        config.GetString("HOTEL_SERVICE_URL", "http://localhost:3000"),
-		BookingServiceURL:      config.GetString("BOOKING_SERVICE_URL", "http://localhost:3001"),
+		BookingServiceURL:      config.GetString("BOOKING_SERVICE_URL", "http://localhost:3005"),
 		NotificationServiceURL: config.GetString("NOTIFICATION_SERVICE_URL", "http://localhost:3003"),
 		ReviewServiceURL:       config.GetString("REVIEW_SERVICE_URL", "http://localhost:3007"),
 	}

@@ -270,3 +270,25 @@ func (rc *RoleController) GetAllRolePermissions(w http.ResponseWriter, r *http.R
 
 	helper.WriteJsonSucResp(w, http.StatusOK, "All role permissions fetched successfully", rolePermissions)
 }
+
+func (rc *RoleController) GetMyRoles(w http.ResponseWriter, r *http.Request) {
+	userIdStr, ok := r.Context().Value("userID").(string)
+	if !ok || userIdStr == "" {
+		helper.WriteJsonErrResponse(w, http.StatusUnauthorized, "Unauthorized: missing user context", nil)
+		return
+	}
+
+	userId, err := strconv.ParseInt(userIdStr, 10, 64)
+	if err != nil {
+		helper.WriteJsonErrResponse(w, http.StatusUnauthorized, "Invalid user ID", err)
+		return
+	}
+
+	roles, err := rc.RoleService.GetUserRoles(userId)
+	if err != nil {
+		helper.WriteJsonErrResponse(w, http.StatusInternalServerError, "Failed to fetch user roles", err)
+		return
+	}
+
+	helper.WriteJsonSucResp(w, http.StatusOK, "User roles fetched successfully", roles)
+}

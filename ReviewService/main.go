@@ -1,23 +1,21 @@
 package main
 
 import (
-
-"fmt"
-"review/app"
-"review/config"
+	"fmt"
+	"review/app"
+	"review/config"
 )
-func main(){
-	config.Load()
 
-	cfg := app.NewConfig();
-
-	app := app.NewApplication(cfg);
-
-	if err := app.Run(); err != nil{
-		fmt.Println("Application Stopped ", err);
+func main() {
+	if err := config.Load(); err != nil {
+		fmt.Println("warning: .env not loaded:", err)
 	}
-	fmt.Println("server is Running");
-	app.Run()
-	
 
+	cfg := app.NewConfig()
+	application := app.NewApplication(cfg)
+
+	if err := application.Run(); err != nil {
+		fmt.Println("Application Stopped:", err)
+	}
+	fmt.Println("server stopped")
 }

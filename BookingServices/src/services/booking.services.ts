@@ -1,5 +1,5 @@
 import { bookingDto } from '../dto/booking.dto';
-import { confirmBooking, createBooking, createIdempotencyKey, finalizedIdempotencyKey, getIdempotencyKeyWithLock } from '../repositories/booking.repositories'
+import { confirmBooking, createBooking, createIdempotencyKey, finalizedIdempotencyKey, getBookingsByUserId, getIdempotencyKeyWithLock } from '../repositories/booking.repositories'
 import { BadRequestError, InternalServerError, NotFoundError } from '../utils/errors/app.error';
 import { generateIdempotencyKey } from '../utils/generateIdempotencyKey'
 import PrismaClient from '../prisma/client'
@@ -116,4 +116,11 @@ export async function finalizedBookingService(idempotencyKey: string) {
         await finalizedIdempotencyKey(tx, idempotencyKey);
         return booking;
     });
+}
+
+export async function getUserBookingsService(userId: number) {
+    if (!Number.isInteger(userId) || userId <= 0) {
+        throw new BadRequestError("Invalid userId");
+    }
+    return await getBookingsByUserId(userId);
 }

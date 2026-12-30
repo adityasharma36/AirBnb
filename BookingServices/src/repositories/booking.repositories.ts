@@ -47,9 +47,26 @@ export async function getBookingById(bookingId:number){
     const bookingDetails = await prismaClient.booking.findUnique({
         where:{
             id:bookingId
+        },
+        include:{
+            ideompotency:true
         }
     })
     return bookingDetails;
+}
+
+export async function getBookingsByUserId(userId:number){
+    return await prismaClient.booking.findMany({
+        where:{
+            userId
+        },
+        include:{
+            ideompotency:true
+        },
+        orderBy:{
+            createdAt:'desc'
+        }
+    })
 }
 
 // export async function changeBookingStatus(bookingId:number,status:Prisma.EnumbookingStatusFieldUpdateOperationsInput) {

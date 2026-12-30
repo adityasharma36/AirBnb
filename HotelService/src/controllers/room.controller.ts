@@ -2,7 +2,7 @@ import { Request, Response } from "express";
 
 import { StatusCodes } from "http-status-codes";
 import { addJobToQueue } from "../producer/job.producer";
-import { getAvailbleRoomService, updateBookingIdToRoomService } from "../services/room.service";
+import { getAvailbleRoomService, getRoomCategoriesService, getRoomCategoryByIdService, updateBookingIdToRoomService } from "../services/room.service";
 
 
 
@@ -34,4 +34,26 @@ export async function updateRoomHandler(req:Request,res:Response){
         message:response,
         success: true
     })
+}
+
+export async function getRoomCategoriesHandler(req: Request, res: Response) {
+    const hotelIdParam = req.query.hotelId;
+    const hotelId = hotelIdParam !== undefined && hotelIdParam !== "" ? Number(hotelIdParam) : undefined;
+    const response = await getRoomCategoriesService(hotelId);
+
+    res.status(StatusCodes.OK).json({
+        message: "Room categories found successfully",
+        data: response,
+        success: true,
+    });
+}
+
+export async function getRoomCategoryByIdHandler(req: Request, res: Response) {
+    const response = await getRoomCategoryByIdService(Number(req.params.id));
+
+    res.status(StatusCodes.OK).json({
+        message: "Room category found successfully",
+        data: response,
+        success: true,
+    });
 }

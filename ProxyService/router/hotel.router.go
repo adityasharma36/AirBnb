@@ -23,6 +23,8 @@ func (hr *HotelProxyRouter) Register(r chi.Router) {
 	r.Get("/api/v1/hotels", hr.proxy.ServeHTTP)
 	r.Get("/api/v1/hotels/*", hr.proxy.ServeHTTP)
 	r.Get("/api/v1/rooms/available", hr.proxy.ServeHTTP)
+	r.Get("/api/v1/room-categories", hr.proxy.ServeHTTP)
+	r.Get("/api/v1/room-categories/*", hr.proxy.ServeHTTP)
 
 	// Protected routes
 	r.Group(func(protected chi.Router) {

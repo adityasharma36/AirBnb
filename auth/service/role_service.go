@@ -18,6 +18,7 @@ type RoleService interface {
 	RemovePermissionFromRole(roleId int64, permissionId int64) error
 	GetAllRolePermissions() ([]*model.RolePermission, error)
 	AssignRoleToUser(userId int64, roleId int64) error
+	GetUserRoles(userId int64) ([]*model.Role, error)
 }
 
 type RoleServiceImpl struct {
@@ -77,4 +78,8 @@ func (s *RoleServiceImpl) GetAllRolePermissions() ([]*model.RolePermission, erro
 
 func (s *RoleServiceImpl) AssignRoleToUser(userId int64, roleId int64) error {
 	return s.userRoleRepository.AssignRoleToUser(userId, roleId)
+}
+
+func (s *RoleServiceImpl) GetUserRoles(userId int64) ([]*model.Role, error) {
+	return s.userRoleRepository.GetUserRoles(userId)
 }

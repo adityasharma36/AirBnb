@@ -2,6 +2,7 @@ import express from 'express';
 
 import hotelRouter from './hotel.router';
 import roomRouter from './room.router';
+import roomCategoryRouter from './roomCategory.router';
 import roomSchedulerrouter from './roomScheduler.router';
 
 const v1Router = express.Router();
@@ -9,5 +10,6 @@ const v1Router = express.Router();
 
 v1Router.use('/hotels', hotelRouter);
 v1Router.use('/rooms',roomRouter);
+v1Router.use('/room-categories', roomCategoryRouter);
 v1Router.use('/scheduler', roomSchedulerrouter);
 export default v1Router;
